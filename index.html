@@ -39,6 +39,49 @@
       --font: 'Noto Sans Thai', 'Inter', sans-serif;
     }
 
+    body.dark-mode {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --border-hover: #475569;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --brand: #14b8a6;
+      --brand-dark: #2dd4bf;
+      --brand-soft: rgba(20, 184, 166, 0.18);
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 20px -3px rgba(0, 0, 0, 0.45);
+    }
+
+    body.dark-mode .popup-header,
+    body.dark-mode .dropzone,
+    body.dark-mode .preview-box,
+    body.dark-mode .ld-col,
+    body.dark-mode .ms-col,
+    body.dark-mode th {
+      background: #0f172a;
+      color: var(--ink);
+    }
+    body.dark-mode .popup-cat-card,
+    body.dark-mode .input,
+    body.dark-mode .select,
+    body.dark-mode .textarea,
+    body.dark-mode .table-wrap,
+    body.dark-mode .ld-stage,
+    body.dark-mode .ld-history,
+    body.dark-mode .ld-group-card,
+    body.dark-mode .pm-card,
+    body.dark-mode .po-card,
+    body.dark-mode .ps-card {
+      background: #1e293b;
+      color: var(--ink);
+    }
+    body.dark-mode .tool-name,
+    body.dark-mode .dropzone-title,
+    body.dark-mode .field label {
+      color: #f1f5f9;
+    }
+
     * { box-sizing: border-box; }
     body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.5; }
 
@@ -167,8 +210,20 @@
     .category-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
     .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-    .tool-card { display: flex; align-items: center; padding: 16px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); text-align: left; font: inherit; color: inherit; cursor: pointer; transition: 0.2s; box-shadow: var(--shadow-sm); }
+    .tool-card { position: relative; display: flex; align-items: center; padding: 16px 44px 16px 16px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); text-align: left; font: inherit; color: inherit; cursor: pointer; transition: 0.2s; box-shadow: var(--shadow-sm); }
     .tool-card:hover { border-color: var(--brand); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .fav-star-btn {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      width: 30px; height: 30px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface); color: #94a3b8; font-size: 15px;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: 0.15s; z-index: 2;
+    }
+    .fav-star-btn:hover { border-color: #f59e0b; color: #f59e0b; transform: translateY(-50%) scale(1.1); }
+    .fav-star-btn.active { background: #fef3c7; border-color: #f59e0b; color: #d97706; }
+    .quick-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; padding: 10px 14px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; }
+    .quick-chip { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border-hover); background: var(--bg); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+    .quick-chip:hover { background: var(--brand-soft); color: var(--brand-dark); border-color: var(--brand); }
     .tool-card-content { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
     .tool-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-dark); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .tool-icon svg { width: 20px; height: 20px; stroke-width: 2; }
@@ -218,7 +273,6 @@
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
     th { background: #f1f5f9; font-weight: 700; }
 
-
     .ld-wrap, .ms-wrap { width: 100%; }
     .ld-grid, .ms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .ld-col, .ms-col { border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; background: #f8fafc; }
@@ -242,7 +296,6 @@
     .ld-group-card ul { margin: 0; padding-left: 18px; }
     .ms-media { margin-bottom: 10px; }
     .ms-file-tag { font-size: 12px; font-weight: 700; color: var(--brand-dark); background: var(--brand-soft); padding: 6px 10px; border-radius: 8px; display: inline-block; margin-top: 6px; }
-
 
     @media (max-width: 640px) {
       .topbar-inner { padding: 8px 12px; gap: 6px; }
@@ -277,10 +330,11 @@
       <button type="button" class="brand" id="homeLogoBtn">
         <span class="brand-logo">U</span>
         <span class="brand-name">My Working Tools <span style="font-size: 14px; font-weight: 500;">Ultimate</span></span>
-        <span class="brand-badge">82 Tools Ready</span>
+        <span class="brand-badge">81 Tools Ready</span>
       </button>
       <div class="topbar-right">
-        <button type="button" class="menu-popup-btn" id="openMenuPopupBtn">☰ เมนูเครื่องมือทั้งหมด (82)</button>
+        <button type="button" class="btn btn-secondary" id="themeToggleBtn" style="padding: 7px 12px; border-radius: 999px; font-size: 13px;" title="สลับโหมดกลางคืน / สว่าง">🌙 โหมดมืด</button>
+        <button type="button" class="menu-popup-btn" id="openMenuPopupBtn">☰ เมนูเครื่องมือทั้งหมด (81)</button>
         <div style="font-size: 12.5px; font-weight: 700; color: var(--muted);">APW.Gasie &copy; 2026</div>
       </div>
     </div>
@@ -301,7 +355,7 @@
     <div id="homeView" class="home-view">
       <section class="hero">
         <h1>My Working Tools Ultimate</h1>
-        <p>ศูนย์รวมเครื่องมือทำงานครบวงจร 82 รายการ ทั้งจัดการไฟล์ PDF, งานบัญชี-การเงิน, ปรับแต่งรูปภาพและวิดีโอโซเชียล, สูตร MS Office, งานเขียน E-Book และเครื่องมือสำนักงานออนไลน์ ใช้งานได้จริงครบทุกตัว</p>
+        <p>ศูนย์รวมเครื่องมือทำงานครบวงจร ทั้งจัดการไฟล์ PDF, งานบัญชี-การเงิน, ปรับแต่งรูปภาพและวิดีโอโซเชียล, สูตร MS Office, งานเขียน E-Book และเครื่องมือสำนักงานออนไลน์ ใช้งานได้จริงครบทุกตัว</p>
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
           <input type="search" id="searchInput" class="search-input" placeholder="ค้นหาเครื่องมือ เช่น นิยายออโต้, พร้อมเพย์, Excel, TikTok, PDF, ภาษี...">
@@ -309,6 +363,7 @@
       </section>
 
       <div class="tabs-outer"><div class="tabs-list" id="tabsList"></div></div>
+      <div id="quickAccessWrap"></div>
       <div id="categoriesContainer"></div>
       <div id="emptySearch" style="display:none; text-align:center; padding:40px; color:var(--muted); font-weight:600;">ไม่พบเครื่องมือที่ตรงกับคำค้นหา</div>
     </div>
@@ -535,7 +590,7 @@
           recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
           recorder.onstop = () => {
             if (audioSource) try { audioSource.stop(); } catch (_) {}
-            if (audioCtx) audioCtx.close();
+            if (audioCtx) audioCtx.close().catch(() => {});
             resolve(new Blob(chunks, { type: 'video/webm' }));
           };
 
@@ -677,13 +732,28 @@
           { id: 'img-crop', name: 'ครอปรูป', desc: 'ตัดรูปตามสัดส่วน 1:1, 16:9, 9:16, 4:3 อัตโนมัติ', icon: 'cropImg' },
           { id: 'img-color', name: 'ดูดสีจากรูป', desc: 'คลิกบนรูปเพื่อดูดรหัสสี HEX และ RGB พร้อมคัดลอก', icon: 'eyedropper' },
           { id: 'img-filter', name: 'ทำภาพขาวดำ / ฟิลเตอร์ภาพ', desc: 'ปรับโทนสี ขาวดำ ซีเปีย ความสว่าง คอนทราสต์ และเบลอ', icon: 'eyedropper' },
-          { id: 'design-studio', name: 'สตูดิโอช่วยออกแบบแบนเนอร์/การ์ด', desc: 'ออกแบบโปสเตอร์ แบนเนอร์ ไล่เฉดสี พร้อมพาดหัวและดาวน์โหลด PNG', icon: 'pencil' }
+          { id: 'design-studio', name: 'สตูดิโอช่วยออกแบบแบนเนอร์/การ์ด', desc: 'ออกแบบโปสเตอร์ แบนเนอร์ ไล่เฉดสี พร้อมพาดหัวและดาวน์โหลด PNG', icon: 'pencil' },
+          { id: 'photo-collage', name: 'รวมรูปคอลลาจ & เปรียบเทียบ Before-After', desc: 'รวมรูปภาพ 2-4 รูป จัดเลย์เอาต์ซ้าย-ขวา บน-ล่าง ตาราง 2x2 พร้อมปรับขอบ', icon: 'organizePdf' },
+          { id: 'batch-watermark', name: 'ใส่กรอบรูป & ลายน้ำทีละหลายใบ (Batch)', desc: 'ประทับลายน้ำข้อความหรือใส่กรอบขาวโพลารอยด์ให้รูปหลายใบและโหลดเป็น ZIP', icon: 'watermarkPdf' },
+          { id: 'image-censor', name: 'เบลอเฉพาะจุด & เซ็นเซอร์ข้อมูลลับ (Censor)', desc: 'ลากกรอบเบลอหรือทำโมเสกปิดบังเลขบัญชี/ใบหน้า/ข้อมูลส่วนตัวก่อนแชร์', icon: 'eye' },
+          { id: 'id-photo-maker', name: 'แต่งรูปติดบัตร & รูปโปรไฟล์วงกลม', desc: 'ครอปรูปโปรไฟล์วงกลมหรือรูปติดบัตร เปลี่ยนสีพื้นหลัง และจัดเรียงพิมพ์ 4x6 นิ้ว', icon: 'cropImg' },
+          { id: 'pro-photo-adjust', name: 'ปรับแสง สี และความคมชัดระดับโปร', desc: 'ปรับความสว่าง คอนทราสต์ ความอิ่มสี อุณหภูมิสี หมุน/พลิกภาพ และเทียบต้นฉบับ', icon: 'settings' },
+          { id: 'video-merger', name: 'รวมคลิปวิดีโอหลายไฟล์เป็นคลิปเดียว (Video Merger)', desc: 'นำคลิปสั้นหลายไฟล์มาจัดเรียงลำดับและเรนเดอร์ต่อกันเป็นวิดีโอเดียว', icon: 'mergePdf' },
+          { id: 'video-subtitle-burner', name: 'ฝังซับไตเติลลงในคลิป (Video Subtitle Burner)', desc: 'อัปโหลดไฟล์ .SRT หรือพิมพ์ข้อความซับไตเติลตามช่วงเวลาฝังติดวิดีโอ', icon: 'wordCount' },
+          { id: 'video-pip-duet', name: 'ทำภาพซ้อนภาพ / คลิป Reaction (PiP & Duet)', desc: 'วางวิดีโอ 2 คลิปซ้อนมุมจอหรือแบ่งครึ่งซ้าย-ขวาสไตล์ TikTok / Reels', icon: 'organizePdf' },
+          { id: 'video-thumbnail-grabber', name: 'จับภาพหน้าปกคลิป & แยกเฟรมสำคัญ', desc: 'เลื่อนเลือกช็อตเด็ดจากวิดีโอ ใส่ข้อความพาดหัวทำปกคลิปหรือโหลดเป็น ZIP', icon: 'pdfToImg' },
+          { id: 'video-color-flip', name: 'ปรับโทนสี ฟิลเตอร์ และกลับด้านวิดีโอ', desc: 'ปรับความสว่าง คอนทราสต์ ฟิลเตอร์ภาพยนตร์ พลิกซ้าย-ขวา หรือหมุนคลิป', icon: 'convertImg' }
         ]
       },
       {
         title: 'PDF',
         tools: [
           { id: 'pdf-sign', name: 'เซ็น E-Signature (ลงนามเอกสาร PDF)', desc: 'วาดลายเซ็นและประทับลงบนเอกสาร PDF หรือรูปภาพจริงพร้อมส่งออก', icon: 'pencil' },
+          { id: 'pdf-certified-copy', name: 'เซ็นรับรองสำเนาถูกต้องพร้อมขีดคร่อม', desc: 'ขีดเส้นคู่ขนานเฉียง ประทับข้อความรับรองสำเนาถูกต้อง และลงวันที่อัตโนมัติ', icon: 'pencil' },
+          { id: 'pdf-redact', name: 'ขีดฆ่าปิดบังข้อมูลลับใน PDF (Redact)', desc: 'ลากกรอบสีดำทึบปิดทับเลขบัตรประชาชน เบอร์โทร หรือข้อมูลลับถาวรใน PDF', icon: 'eye' },
+          { id: 'pdf-nup', name: 'รวมหลายหน้าลงใน 1 แผ่น (2-in-1 / 4-in-1)', desc: 'ย่อและจัดวางเอกสาร PDF 2 หน้า หรือ 4 หน้าลงบนกระดาษ A4 แผ่นเดียว', icon: 'organizePdf' },
+          { id: 'pdf-metadata', name: 'แก้ไข & ล้างข้อมูลแฝง Metadata PDF', desc: 'ตรวจสอบ แก้ไขชื่อเรื่อง ผู้แต่ง หรือล้างข้อมูลแฝงส่วนตัวออกจากไฟล์ PDF', icon: 'settings' },
+          { id: 'pdf-insert-page', name: 'แทรกหน้าปก / หน้าว่างเข้าใน PDF', desc: 'สร้างหน้าปกภาษาไทยหรือแทรกหน้ากระดาษว่างคั่นตามตำแหน่งที่ต้องการ', icon: 'imgToPdf' },
           { id: 'pdf-to-word', name: 'แปลง PDF เป็น Word', desc: 'ดึงข้อความจากไฟล์ PDF ทุกหน้าและส่งออกเป็นไฟล์เอกสาร .DOC', icon: 'splitPdf' },
           { id: 'word-to-pdf', name: 'แปลง Word เป็น PDF', desc: 'แปลงไฟล์ .TXT/.DOC หรือวางข้อความสร้างเป็น PDF มาตรฐาน A4 ภาษาไทย', icon: 'mergePdf' },
           { id: 'pdf-to-excel', name: 'แปลง PDF เป็น Excel', desc: 'แยกบรรทัดและคอลัมน์ข้อมูลจาก PDF เป็นตารางและส่งออกไฟล์ .CSV', icon: 'money' },
@@ -839,13 +909,18 @@
         renderBtn.disabled = true;
         statusEl.textContent = '⏳ กำลังเรนเดอร์วิดีโอ... กรุณารอสักครู่';
 
+        let tempVidUrl = null;
         try {
           const isVideo = files[0].type.startsWith('video/');
           if (isVideo) {
             const vid = document.createElement('video');
-            vid.src = URL.createObjectURL(files[0]);
+            tempVidUrl = URL.createObjectURL(files[0]);
+            vid.src = tempVidUrl;
             vid.muted = true;
-            await new Promise(r => { vid.onloadedmetadata = r; });
+            await new Promise((res, rej) => {
+              vid.onloadedmetadata = res;
+              vid.onerror = () => rej(new Error('ไม่สามารถอ่านไฟล์วิดีโอนี้ได้'));
+            });
             const durMs = Math.min(15000, Math.max(2000, (vid.duration * 1000) / speed));
             vid.playbackRate = speed;
             await vid.play();
@@ -897,6 +972,7 @@
           statusEl.textContent = '❌ เกิดข้อผิดพลาด: ' + e.message;
           notify('ไม่สามารถเรนเดอร์วิดีโอได้', 'error');
         } finally {
+          if (tempVidUrl) URL.revokeObjectURL(tempVidUrl);
           renderBtn.disabled = false;
         }
       };
@@ -969,8 +1045,9 @@
         root.querySelector('#vaeRun').onclick = async () => {
           const f = root.querySelector('#vaeFile').files?.[0];
           if (!f) return notify('กรุณาเลือกไฟล์วิดีโอก่อน', 'error');
+          let actx = null;
           try {
-            const actx = new AudioContext();
+            actx = new AudioContext();
             const audioBuf = await actx.decodeAudioData(await f.arrayBuffer());
             const numCh = audioBuf.numberOfChannels, len = audioBuf.length * numCh * 2 + 44;
             const buf = new ArrayBuffer(len), view = new DataView(buf);
@@ -990,7 +1067,11 @@
             }
             downloadBlob(new Blob([buf], { type: 'audio/wav' }), f.name.replace(/\.[^.]+$/, '') + '.wav');
             notify('แยกไฟล์เสียง WAV สำเร็จ!');
-          } catch (e) { notify('ไฟล์นี้ไม่มีแทร็กเสียงหรือไม่รองรับการถอดรหัส', 'error'); }
+          } catch (e) {
+            notify('ไฟล์นี้ไม่มีแทร็กเสียงหรือไม่รองรับการถอดรหัส', 'error');
+          } finally {
+            if (actx) actx.close().catch(() => {});
+          }
         };
       },
 
@@ -1042,27 +1123,36 @@
           <label class="dropzone"><input type="file" id="v2gFile" accept="video/*"><div class="dropzone-title">เลือกไฟล์วิดีโอเพื่อสร้างเป็นภาพเคลื่อนไหว .GIF</div></label>
           <button type="button" class="btn btn-primary" id="v2gRun">🎞️ แปลงวิดีโอเป็น GIF</button>
         `;
-        root.querySelector('#v2gRun').onclick = async () => {
+        root.querySelector('#v2gRun').onclick = () => runSafe(async () => {
           const f = root.querySelector('#v2gFile').files?.[0];
           if (!f) return notify('กรุณาเลือกไฟล์วิดีโอก่อน', 'error');
           const vid = document.createElement('video');
-          vid.src = URL.createObjectURL(f);
+          const vUrl = URL.createObjectURL(f);
+          vid.src = vUrl;
           vid.muted = true;
-          await new Promise(r => { vid.onloadedmetadata = r; });
-          const W = 320, H = Math.round(320 * (vid.videoHeight / vid.videoWidth));
-          const c = document.createElement('canvas'); c.width = W; c.height = H;
-          const ctx = c.getContext('2d');
-          const frames = [];
-          const step = Math.min(0.4, vid.duration / 8);
-          for (let i = 0; i < 8; i++) {
-            vid.currentTime = Math.min(vid.duration - 0.1, i * step);
-            await new Promise(r => { vid.onseeked = r; });
-            ctx.drawImage(vid, 0, 0, W, H);
-            frames.push(ctx.getImageData(0, 0, W, H));
+          try {
+            await new Promise((res, rej) => {
+              vid.onloadedmetadata = res;
+              vid.onerror = () => rej(new Error('ไม่สามารถอ่านไฟล์วิดีโอได้'));
+            });
+            const W = 320, H = Math.max(1, Math.round(320 * ((vid.videoHeight || 240) / (vid.videoWidth || 320))));
+            const c = document.createElement('canvas'); c.width = W; c.height = H;
+            const ctx = c.getContext('2d');
+            const frames = [];
+            const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 2;
+            const step = Math.min(0.4, dur / 8);
+            for (let i = 0; i < 8; i++) {
+              vid.currentTime = Math.min(Math.max(0, dur - 0.1), i * step);
+              await new Promise(r => { vid.onseeked = r; });
+              ctx.drawImage(vid, 0, 0, W, H);
+              frames.push(ctx.getImageData(0, 0, W, H));
+            }
+            downloadBlob(encodeSimpleGif(frames, W, H, 20), 'animated.gif');
+            notify('แปลงเป็นไฟล์ GIF เรียบร้อย!');
+          } finally {
+            URL.revokeObjectURL(vUrl);
           }
-          downloadBlob(encodeSimpleGif(frames, W, H, 20), 'animated.gif');
-          notify('แปลงเป็นไฟล์ GIF เรียบร้อย!');
-        };
+        }, 'ไม่สามารถแปลงวิดีโอเป็น GIF ได้');
       },
 
       'img-to-gif': (root) => {
@@ -1073,7 +1163,7 @@
             <button type="button" class="btn btn-primary" id="i2gRun">🎞️ สร้างไฟล์ GIF</button>
           </div>
         `;
-        root.querySelector('#i2gRun').onclick = async () => {
+        root.querySelector('#i2gRun').onclick = () => runSafe(async () => {
           const files = Array.from(root.querySelector('#i2gFiles').files || []);
           if (files.length < 2) return notify('กรุณาเลือกรูปภาพอย่างน้อย 2 รูป', 'error');
           const W = 360, H = 360;
@@ -1090,10 +1180,431 @@
           const cs = Math.round((parseFloat(root.querySelector('#i2gDelay').value) || 0.5) * 100);
           downloadBlob(encodeSimpleGif(frames, W, H, cs), 'slideshow.gif');
           notify('สร้างภาพเคลื่อนไหว GIF สำเร็จ!');
-        };
+        }, 'ไม่สามารถสร้างไฟล์ GIF ได้');
       },
 
       'video-compress': (root) => buildCanvasVideoStudio(root, 'compress'),
+
+      'video-merger': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="vmFiles" accept="video/*" multiple><div class="dropzone-title">เลือกไฟล์วิดีโอหลายคลิปเพื่อนำมาต่อรวมกันเป็นคลิปเดียว</div></label>
+          <div id="vmList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
+          <div class="controls-row">
+            <div class="field" style="max-width:220px;"><label>สัดส่วนวิดีโอปลายทาง</label><select id="vmRatio" class="select"><option value="1280x720">16:9 แนวนอน (1280×720)</option><option value="720x1280">9:16 แนวตั้ง (720×1280)</option><option value="720x720">1:1 จัตุรัส (720×720)</option></select></div>
+            <button type="button" class="btn btn-primary" id="vmRun" disabled>🎬 รวมคลิปวิดีโอทั้งหมด (.WEBM)</button>
+          </div>
+          <div class="preview-box">
+            <canvas id="vmC" style="max-width:100%; max-height:360px; border-radius:12px; background:#0f172a;"></canvas>
+            <div id="vmStatus" style="margin-top:10px; font-size:13px; color:var(--muted);">กรุณาเลือกไฟล์วิดีโออย่างน้อย 2 คลิป</div>
+          </div>
+        `;
+        let clips = [];
+        const listEl = root.querySelector('#vmList');
+        const runBtn = root.querySelector('#vmRun');
+        const statusEl = root.querySelector('#vmStatus');
+        const canvas = root.querySelector('#vmC');
+        const ctx = canvas.getContext('2d');
+
+        const renderClips = () => {
+          listEl.innerHTML = clips.map((f, idx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); font-size:13px;">
+              <span><b>คลิปที่ ${idx + 1}:</b> ${escapeHtml(f.name)} (${formatBytes(f.size)})</span>
+              <span style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-secondary" data-vm-up="${idx}" style="padding:2px 8px;" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="btn btn-secondary" data-vm-dn="${idx}" style="padding:2px 8px;" ${idx === clips.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" class="btn btn-danger" data-vm-del="${idx}" style="padding:2px 8px;">×</button>
+              </span>
+            </div>
+          `).join('');
+          listEl.querySelectorAll('[data-vm-up]').forEach(b => b.onclick = () => {
+            const i = Number(b.dataset.vmUp);
+            [clips[i - 1], clips[i]] = [clips[i], clips[i - 1]];
+            renderClips();
+          });
+          listEl.querySelectorAll('[data-vm-dn]').forEach(b => b.onclick = () => {
+            const i = Number(b.dataset.vmDn);
+            [clips[i + 1], clips[i]] = [clips[i], clips[i + 1]];
+            renderClips();
+          });
+          listEl.querySelectorAll('[data-vm-del]').forEach(b => b.onclick = () => {
+            clips.splice(Number(b.dataset.vmDel), 1);
+            renderClips();
+          });
+          runBtn.disabled = clips.length < 2;
+        };
+
+        root.querySelector('#vmFiles').onchange = (e) => {
+          const added = Array.from(e.target.files || []).filter(f => f.type.startsWith('video/'));
+          clips.push(...added);
+          renderClips();
+          if (clips.length >= 2) statusEl.textContent = `พร้อมรวมวิดีโอทั้งหมด ${clips.length} คลิป`;
+        };
+
+        runBtn.onclick = () => runSafe(async () => {
+          if (clips.length < 2) return notify('กรุณาเลือกคลิปอย่างน้อย 2 คลิป', 'error');
+          const [W, H] = root.querySelector('#vmRatio').value.split('x').map(Number);
+          canvas.width = W; canvas.height = H;
+          runBtn.disabled = true;
+
+          const stream = canvas.captureStream(30);
+          const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+          const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 });
+          const chunks = [];
+          recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+          const stopPromise = new Promise(res => { recorder.onstop = () => res(new Blob(chunks, { type: 'video/webm' })); });
+          recorder.start();
+
+          for (let i = 0; i < clips.length; i++) {
+            statusEl.textContent = `⏳ กำลังบันทึกคลิปที่ ${i + 1} / ${clips.length}: ${clips[i].name}...`;
+            const vid = document.createElement('video');
+            const url = URL.createObjectURL(clips[i]);
+            vid.src = url;
+            vid.muted = true;
+            await new Promise((res, rej) => { vid.onloadedmetadata = res; vid.onerror = rej; });
+            await vid.play();
+            await new Promise(res => {
+              let done = false;
+              const finish = () => { if (!done) { done = true; res(); } };
+              vid.onended = finish;
+              setTimeout(finish, Math.min(15000, (vid.duration || 5) * 1000 + 200));
+              const drawStep = () => {
+                if (done) return;
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, W, H);
+                const scale = Math.min(W / (vid.videoWidth || W), H / (vid.videoHeight || H));
+                const dw = (vid.videoWidth || W) * scale, dh = (vid.videoHeight || H) * scale;
+                ctx.drawImage(vid, (W - dw) / 2, (H - dh) / 2, dw, dh);
+                requestAnimationFrame(drawStep);
+              };
+              requestAnimationFrame(drawStep);
+            });
+            vid.pause();
+            URL.revokeObjectURL(url);
+          }
+
+          recorder.stop();
+          const outBlob = await stopPromise;
+          downloadBlob(outBlob, 'merged_video.webm');
+          statusEl.textContent = `✅ รวมวิดีโอ ${clips.length} คลิปสำเร็จ!`;
+          notify('รวมคลิปวิดีโอเรียบร้อยแล้ว!');
+          runBtn.disabled = false;
+        }, 'ไม่สามารถรวมคลิปวิดีโอได้');
+      },
+
+      'video-subtitle-burner': (root) => {
+        root.innerHTML = `
+          <div class="controls-row">
+            <div class="field"><label>1. เลือกไฟล์วิดีโอ</label><input type="file" id="vsbVid" class="input" accept="video/*"></div>
+            <div class="field"><label>2. เลือกไฟล์ซับไตเติล .SRT (ไม่บังคับ)</label><input type="file" id="vsbSrt" class="input" accept=".srt,.vtt,.txt"></div>
+          </div>
+          <div class="field"><label>รายการซับไตเติล (รูปแบบ: วินาทีเริ่ม-วินาทีจบ | ข้อความ)</label><textarea id="vsbLines" class="textarea" style="min-height:110px;">0-3 | สวัสดีครับ ยินดีต้อนรับสู่คลิปของเรา
+3-6 | วันนี้เราจะมาแนะนำฟีเจอร์ใหม่ล่าสุด
+6-10 | ฝากกดไลก์และกดติดตามด้วยนะครับ</textarea></div>
+          <div class="controls-row" style="margin-top:10px;">
+            <div class="field" style="max-width:140px;"><label>สีตัวอักษร</label><input type="color" id="vsbCol" class="input" value="#ffffff" style="height:40px;"></div>
+            <div class="field" style="max-width:150px;"><label>ขนาดตัวอักษร</label><input type="number" id="vsbSize" class="input" value="30" min="16" max="64"></div>
+            <button type="button" class="btn btn-primary" id="vsbRun">💬 ฝังซับไตเติลและส่งออกวิดีโอ (.WEBM)</button>
+          </div>
+          <div class="preview-box">
+            <canvas id="vsbC" style="max-width:100%; max-height:360px; border-radius:12px; background:#0f172a;"></canvas>
+            <div id="vsbStatus" style="margin-top:10px; font-size:13px; color:var(--muted);">พร้อมฝังซับไตเติลลงวิดีโอ</div>
+          </div>
+        `;
+
+        const parseSrt = (raw) => {
+          const blocks = raw.replace(/\r/g, '').trim().split(/\n\n+/);
+          const out = [];
+          const toSec = t => {
+            const p = t.replace(',', '.').split(':').map(Number);
+            return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : (p[0] * 60 + p[1]);
+          };
+          for (const b of blocks) {
+            const ls = b.split('\n');
+            const timeLine = ls.find(l => l.includes('-->'));
+            if (!timeLine) continue;
+            const [s1, s2] = timeLine.split('-->').map(s => toSec(s.trim()));
+            const txt = ls.slice(ls.indexOf(timeLine) + 1).join(' ').trim();
+            if (txt) out.push(`${s1.toFixed(1)}-${s2.toFixed(1)} | ${txt}`);
+          }
+          return out.join('\n');
+        };
+
+        root.querySelector('#vsbSrt').onchange = async (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const parsed = parseSrt(await f.text());
+          if (parsed) {
+            root.querySelector('#vsbLines').value = parsed;
+            notify('นำเข้าซับไตเติลจากไฟล์ .SRT แล้ว!');
+          }
+        };
+
+        root.querySelector('#vsbRun').onclick = () => runSafe(async () => {
+          const f = root.querySelector('#vsbVid').files?.[0];
+          if (!f) return notify('กรุณาเลือกไฟล์วิดีโอก่อน', 'error');
+
+          const cues = root.querySelector('#vsbLines').value.split('\n').map(line => {
+            const [range, ...rest] = line.split('|');
+            if (!range || !rest.length) return null;
+            const [a, b] = range.split('-').map(v => parseFloat(v.trim()));
+            return { start: a || 0, end: b || 0, text: rest.join('|').trim() };
+          }).filter(Boolean);
+
+          const col = root.querySelector('#vsbCol').value;
+          const fSize = parseInt(root.querySelector('#vsbSize').value, 10) || 30;
+          const statusEl = root.querySelector('#vsbStatus');
+          const canvas = root.querySelector('#vsbC');
+          const ctx = canvas.getContext('2d');
+
+          const vid = document.createElement('video');
+          const url = URL.createObjectURL(f);
+          vid.src = url; vid.muted = true;
+          try {
+            await new Promise((res, rej) => { vid.onloadedmetadata = res; vid.onerror = rej; });
+            const W = vid.videoWidth || 1280, H = vid.videoHeight || 720;
+            canvas.width = W; canvas.height = H;
+            const durMs = Math.min(20000, Math.max(2000, (vid.duration || 5) * 1000));
+            statusEl.textContent = '⏳ กำลังฝังซับไตเติลและเรนเดอร์วิดีโอ...';
+            await vid.play();
+
+            const blob = await recordCanvasVideo(canvas, durMs, () => {
+              ctx.drawImage(vid, 0, 0, W, H);
+              const t = vid.currentTime;
+              const active = cues.find(c => t >= c.start && t <= c.end);
+              if (active) {
+                ctx.font = `bold ${fSize}px "Noto Sans Thai", sans-serif`;
+                const tw = ctx.measureText(active.text).width;
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
+                ctx.fillRect((W - tw) / 2 - 20, H - fSize * 2.3, tw + 40, fSize * 1.6);
+                ctx.fillStyle = col;
+                ctx.textAlign = 'center';
+                ctx.fillText(active.text, W / 2, H - fSize * 1.25);
+              }
+            });
+            downloadBlob(blob, 'subtitled_video.webm');
+            statusEl.textContent = '✅ ฝังซับไตเติลและดาวน์โหลดวิดีโอสำเร็จ!';
+            notify('ฝังซับไตเติลลงวิดีโอเรียบร้อย!');
+          } finally {
+            vid.pause();
+            URL.revokeObjectURL(url);
+          }
+        }, 'ไม่สามารถฝังซับไตเติลลงวิดีโอได้');
+      },
+
+      'video-pip-duet': (root) => {
+        root.innerHTML = `
+          <div class="controls-row">
+            <div class="field"><label>คลิปหลัก (พื้นหลัง / ฝั่งซ้าย)</label><input type="file" id="vpdMain" class="input" accept="video/*"></div>
+            <div class="field"><label>คลิปรอง (ภาพซ้อน / ฝั่งขวา)</label><input type="file" id="vpdSub" class="input" accept="video/*"></div>
+          </div>
+          <div class="controls-row">
+            <div class="field" style="max-width:250px;"><label>รูปแบบการจัดวาง</label><select id="vpdMode" class="select"><option value="pip-br">ภาพซ้อนมุมขวาล่าง (Reaction PiP)</option><option value="pip-tr">ภาพซ้อนมุมขวาบน</option><option value="split-lr">แบ่งครึ่งจอซ้าย-ขวา (Duet 16:9)</option><option value="split-tb">แบ่งครึ่งจอบน-ล่าง (TikTok 9:16)</option></select></div>
+            <button type="button" class="btn btn-primary" id="vpdRun">🎭 สร้างคลิปซ้อนภาพ / Duet (.WEBM)</button>
+          </div>
+          <div class="preview-box">
+            <canvas id="vpdC" style="max-width:100%; max-height:360px; border-radius:12px; background:#0f172a;"></canvas>
+            <div id="vpdStatus" style="margin-top:10px; font-size:13px; color:var(--muted);">เลือกวิดีโอ 2 คลิปเพื่อทำภาพซ้อนหรือแบ่งครึ่งจอ</div>
+          </div>
+        `;
+        root.querySelector('#vpdRun').onclick = () => runSafe(async () => {
+          const f1 = root.querySelector('#vpdMain').files?.[0];
+          const f2 = root.querySelector('#vpdSub').files?.[0];
+          if (!f1 || !f2) return notify('กรุณาเลือกไฟล์วิดีโอให้ครบทั้ง 2 คลิป', 'error');
+
+          const mode = root.querySelector('#vpdMode').value;
+          const isVertical = mode === 'split-tb';
+          const W = isVertical ? 720 : 1280, H = isVertical ? 1280 : 720;
+          const canvas = root.querySelector('#vpdC');
+          canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          const statusEl = root.querySelector('#vpdStatus');
+
+          const v1 = document.createElement('video'), v2 = document.createElement('video');
+          const u1 = URL.createObjectURL(f1), u2 = URL.createObjectURL(f2);
+          v1.src = u1; v2.src = u2; v1.muted = true; v2.muted = true;
+
+          try {
+            await Promise.all([
+              new Promise((r, j) => { v1.onloadedmetadata = r; v1.onerror = j; }),
+              new Promise((r, j) => { v2.onloadedmetadata = r; v2.onerror = j; })
+            ]);
+            const durMs = Math.min(15000, Math.max(2000, Math.min(v1.duration || 5, v2.duration || 5) * 1000));
+            statusEl.textContent = '⏳ กำลังเรนเดอร์คลิปภาพซ้อน...';
+            await Promise.all([v1.play(), v2.play()]);
+
+            const drawFit = (vid, x, y, w, h) => {
+              const s = Math.max(w / (vid.videoWidth || w), h / (vid.videoHeight || h));
+              const sw = w / s, sh = h / s;
+              ctx.drawImage(vid, ((vid.videoWidth || w) - sw) / 2, ((vid.videoHeight || h) - sh) / 2, sw, sh, x, y, w, h);
+            };
+
+            const blob = await recordCanvasVideo(canvas, durMs, () => {
+              ctx.fillStyle = '#0f172a';
+              ctx.fillRect(0, 0, W, H);
+              if (mode === 'split-lr') {
+                drawFit(v1, 0, 0, W / 2 - 2, H);
+                drawFit(v2, W / 2 + 2, 0, W / 2 - 2, H);
+              } else if (mode === 'split-tb') {
+                drawFit(v1, 0, 0, W, H / 2 - 2);
+                drawFit(v2, 0, H / 2 + 2, W, H / 2 - 2);
+              } else {
+                drawFit(v1, 0, 0, W, H);
+                const pw = Math.round(W * 0.3), ph = Math.round(H * 0.3);
+                const px = W - pw - 24, py = mode === 'pip-tr' ? 24 : H - ph - 24;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(px - 4, py - 4, pw + 8, ph + 8);
+                drawFit(v2, px, py, pw, ph);
+              }
+            });
+            downloadBlob(blob, 'pip_duet_video.webm');
+            statusEl.textContent = '✅ สร้างคลิปภาพซ้อนสำเร็จ!';
+            notify('สร้างวิดีโอภาพซ้อน / Duet เรียบร้อย!');
+          } finally {
+            v1.pause(); v2.pause();
+            URL.revokeObjectURL(u1); URL.revokeObjectURL(u2);
+          }
+        }, 'ไม่สามารถสร้างคลิปภาพซ้อนได้');
+      },
+
+      'video-thumbnail-grabber': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="vtgFile" accept="video/*"><div class="dropzone-title">เลือกไฟล์วิดีโอเพื่อเลื่อนหาช็อตเด็ดทำภาพหน้าปกคลิป (Thumbnail)</div></label>
+          <div class="controls-row">
+            <div class="field" style="flex:2;"><label>เลื่อนเลือกช่วงเวลา: <span id="vtgTimeVal">0.0 วิ</span></label><input type="range" id="vtgSeek" min="0" max="10" step="0.1" value="0" disabled></div>
+            <div class="field" style="flex:2;"><label>ข้อความพาดหัวปกคลิป (ไม่บังคับ)</label><input type="text" id="vtgText" class="input" placeholder="เช่น EP.1 ห้ามพลาดเด็ดขาด!"></div>
+            <div class="field" style="max-width:110px;"><label>สีตัวอักษร</label><input type="color" id="vtgCol" class="input" value="#facc15" style="height:40px;"></div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="vtgDl" disabled>🖼️ ดาวน์โหลดปกคลิป (PNG)</button>
+            <button type="button" class="btn btn-secondary" id="vtgZip" disabled>📦 แยกเฟรมสำคัญ 6 ภาพ (.ZIP)</button>
+          </div>
+          <div class="preview-box"><canvas id="vtgC" style="max-width:100%; max-height:400px; border-radius:12px; background:#0f172a;"></canvas></div>
+        `;
+        const vid = document.createElement('video');
+        vid.muted = true;
+        let vidUrl = null;
+        const seekIn = root.querySelector('#vtgSeek');
+        const c = root.querySelector('#vtgC'), ctx = c.getContext('2d');
+
+        registerCleanup(() => { if (vidUrl) { URL.revokeObjectURL(vidUrl); vidUrl = null; } });
+
+        const drawFrame = () => {
+          if (!vid.videoWidth) return;
+          c.width = vid.videoWidth; c.height = vid.videoHeight;
+          ctx.drawImage(vid, 0, 0, c.width, c.height);
+          const title = root.querySelector('#vtgText').value.trim();
+          if (title) {
+            const fSize = Math.max(32, Math.round(c.width * 0.065));
+            ctx.font = `800 ${fSize}px "Noto Sans Thai", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.lineWidth = Math.max(4, Math.round(fSize * 0.14));
+            ctx.strokeStyle = '#0f172a';
+            ctx.strokeText(title, c.width / 2, c.height - fSize * 0.8);
+            ctx.fillStyle = root.querySelector('#vtgCol').value;
+            ctx.fillText(title, c.width / 2, c.height - fSize * 0.8);
+          }
+        };
+
+        vid.onseeked = drawFrame;
+        root.querySelector('#vtgFile').onchange = (e) => runSafe(async () => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          if (vidUrl) URL.revokeObjectURL(vidUrl);
+          vidUrl = URL.createObjectURL(f);
+          vid.src = vidUrl;
+          await new Promise((r, j) => { vid.onloadedmetadata = r; vid.onerror = j; });
+          seekIn.max = Math.max(0.1, vid.duration || 1);
+          seekIn.value = Math.min(1, (vid.duration || 1) / 3);
+          seekIn.disabled = false;
+          root.querySelector('#vtgDl').disabled = false;
+          root.querySelector('#vtgZip').disabled = false;
+          root.querySelector('#vtgTimeVal').textContent = Number(seekIn.value).toFixed(1) + ' วิ';
+          vid.currentTime = parseFloat(seekIn.value);
+        }, 'ไม่สามารถโหลดไฟล์วิดีโอได้');
+
+        seekIn.oninput = () => {
+          root.querySelector('#vtgTimeVal').textContent = Number(seekIn.value).toFixed(1) + ' วิ';
+          vid.currentTime = parseFloat(seekIn.value);
+        };
+        ['#vtgText', '#vtgCol'].forEach(s => root.querySelector(s).oninput = drawFrame);
+        root.querySelector('#vtgDl').onclick = () => triggerDownload(c.toDataURL('image/png'), 'video_thumbnail.png');
+
+        root.querySelector('#vtgZip').onclick = () => runSafe(async () => {
+          const zip = new JSZip();
+          const dur = vid.duration || 3;
+          const tmp = document.createElement('canvas');
+          tmp.width = vid.videoWidth; tmp.height = vid.videoHeight;
+          const tctx = tmp.getContext('2d');
+          for (let i = 0; i < 6; i++) {
+            vid.currentTime = Math.min(Math.max(0, dur - 0.1), (dur / 6) * i);
+            await new Promise(r => { vid.onseeked = r; });
+            tctx.drawImage(vid, 0, 0, tmp.width, tmp.height);
+            const blob = await new Promise(r => tmp.toBlob(r, 'image/png'));
+            zip.file(`frame_${i + 1}.png`, blob);
+          }
+          downloadBlob(await zip.generateAsync({ type: 'blob' }), 'video_frames.zip');
+          notify('แยกเฟรมสำคัญ 6 ภาพเป็นไฟล์ ZIP เรียบร้อย!');
+        }, 'ไม่สามารถแยกเฟรมจากวิดีโอได้');
+      },
+
+      'video-color-flip': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="vcfFile" accept="video/*"><div class="dropzone-title">เลือกไฟล์วิดีโอเพื่อปรับโทนสี ฟิลเตอร์ และกลับด้าน/หมุนคลิป</div></label>
+          <div class="controls-row">
+            <div class="field"><label>โทนสี / ฟิลเตอร์</label><select id="vcfFilter" class="select"><option value="none">สีต้นฉบับ (Original)</option><option value="brightness(115%) contrast(115%) saturate(125%)">สดใสคมชัด (Vivid)</option><option value="contrast(120%) saturate(85%) sepia(20%)">โทนภาพยนตร์ (Cinematic)</option><option value="grayscale(100%) contrast(115%)">ขาวดำคลาสสิก (B&W)</option><option value="sepia(85%)">วินเทจย้อนยุค (Vintage)</option></select></div>
+            <div class="field"><label>กลับด้าน / หมุนวิดีโอ</label><select id="vcfTransform" class="select"><option value="normal">ปกติ (ไม่กลับด้าน)</option><option value="flipH">พลิกซ้าย-ขวา (Mirror กล้องหน้า)</option><option value="rot90">หมุนขวา 90°</option><option value="rot270">หมุนซ้าย 270°</option></select></div>
+            <button type="button" class="btn btn-primary" id="vcfRun">🎨 บันทึกวิดีโอที่ปรับแล้ว (.WEBM)</button>
+          </div>
+          <div class="preview-box">
+            <canvas id="vcfC" style="max-width:100%; max-height:360px; border-radius:12px; background:#0f172a;"></canvas>
+            <div id="vcfStatus" style="margin-top:10px; font-size:13px; color:var(--muted);">เลือกไฟล์วิดีโอเพื่อปรับสีและกลับด้าน</div>
+          </div>
+        `;
+        root.querySelector('#vcfRun').onclick = () => runSafe(async () => {
+          const f = root.querySelector('#vcfFile').files?.[0];
+          if (!f) return notify('กรุณาเลือกไฟล์วิดีโอก่อน', 'error');
+
+          const filterVal = root.querySelector('#vcfFilter').value;
+          const transVal = root.querySelector('#vcfTransform').value;
+          const statusEl = root.querySelector('#vcfStatus');
+          const canvas = root.querySelector('#vcfC');
+          const ctx = canvas.getContext('2d');
+
+          const vid = document.createElement('video');
+          const url = URL.createObjectURL(f);
+          vid.src = url; vid.muted = true;
+          try {
+            await new Promise((r, j) => { vid.onloadedmetadata = r; vid.onerror = j; });
+            const swap = transVal === 'rot90' || transVal === 'rot270';
+            const W = swap ? (vid.videoHeight || 720) : (vid.videoWidth || 1280);
+            const H = swap ? (vid.videoWidth || 1280) : (vid.videoHeight || 720);
+            canvas.width = W; canvas.height = H;
+            const durMs = Math.min(15000, Math.max(2000, (vid.duration || 5) * 1000));
+            statusEl.textContent = '⏳ กำลังปรับโทนสีและส่งออกวิดีโอ...';
+            await vid.play();
+
+            const blob = await recordCanvasVideo(canvas, durMs, () => {
+              ctx.save();
+              ctx.fillStyle = '#0f172a';
+              ctx.fillRect(0, 0, W, H);
+              ctx.translate(W / 2, H / 2);
+              if (transVal === 'flipH') ctx.scale(-1, 1);
+              else if (transVal === 'rot90') ctx.rotate(Math.PI / 2);
+              else if (transVal === 'rot270') ctx.rotate(-Math.PI / 2);
+              ctx.filter = filterVal;
+              const vw = vid.videoWidth || W, vh = vid.videoHeight || H;
+              ctx.drawImage(vid, -vw / 2, -vh / 2, vw, vh);
+              ctx.restore();
+            });
+            downloadBlob(blob, 'color_flipped_video.webm');
+            statusEl.textContent = '✅ ปรับสีและบันทึกวิดีโอสำเร็จ!';
+            notify('บันทึกวิดีโอเรียบร้อยแล้ว!');
+          } finally {
+            vid.pause();
+            URL.revokeObjectURL(url);
+          }
+        }, 'ไม่สามารถประมวลผลวิดีโอได้');
+      },
 
       'bg-remove': (root) => {
         root.innerHTML = `
@@ -1359,74 +1870,599 @@
       'design-studio': (root) => {
         root.innerHTML = `
           <div class="controls-row">
+            <div class="field" style="max-width:240px;">
+              <label>เทมเพลตขนาดโซเชียล</label>
+              <select id="dsPreset" class="select">
+                <option value="1000x500">แบนเนอร์ทั่วไป (1000×500)</option>
+                <option value="1280x720">ปกคลิป YouTube (1280×720)</option>
+                <option value="1080x1920">สตอรี่ IG / TikTok (1080×1920)</option>
+                <option value="820x312">ปกเพจ Facebook (820×312)</option>
+                <option value="1080x1080">โพสต์สี่เหลี่ยม IG/FB (1080×1080)</option>
+              </select>
+            </div>
             <div class="field"><label>หัวข้อหลักแบนเนอร์</label><input type="text" id="dsTitle" class="input" value="ประกาศสำคัญ / โปรโมชันพิเศษ"></div>
             <div class="field"><label>ข้อความรอง</label><input type="text" id="dsSub" class="input" value="ติดต่อสอบถามเพิ่มเติมได้ที่สำนักงานนิติบุคคล"></div>
-            <div class="field" style="max-width:130px;"><label>สีหลัก</label><input type="color" id="dsC1" class="input" value="#0d9488" style="height:40px;"></div>
-            <div class="field" style="max-width:130px;"><label>สีรอง</label><input type="color" id="dsC2" class="input" value="#0f766e" style="height:40px;"></div>
+            <div class="field" style="max-width:110px;"><label>สีหลัก</label><input type="color" id="dsC1" class="input" value="#0d9488" style="height:40px;"></div>
+            <div class="field" style="max-width:110px;"><label>สีรอง</label><input type="color" id="dsC2" class="input" value="#0f766e" style="height:40px;"></div>
           </div>
           <button type="button" class="btn btn-primary" id="dsDl">📥 ดาวน์โหลดแบนเนอร์ (PNG)</button>
-          <div class="preview-box"><canvas id="dsC" width="1000" height="500" style="max-width:100%; border-radius:12px;"></canvas></div>
+          <div class="preview-box"><canvas id="dsC" width="1000" height="500" style="max-width:100%; max-height:420px; border-radius:12px;"></canvas></div>
         `;
         const c = root.querySelector('#dsC'), ctx = c.getContext('2d');
         function draw() {
-          const g = ctx.createLinearGradient(0, 0, 1000, 500);
+          const [W, H] = root.querySelector('#dsPreset').value.split('x').map(Number);
+          c.width = W; c.height = H;
+          const g = ctx.createLinearGradient(0, 0, W, H);
           g.addColorStop(0, root.querySelector('#dsC1').value);
           g.addColorStop(1, root.querySelector('#dsC2').value);
-          ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 500);
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = 'rgba(255,255,255,0.12)';
-          ctx.beginPath(); ctx.arc(880, 100, 180, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(W * 0.85, H * 0.22, Math.min(W, H) * 0.35, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-          ctx.font = 'bold 48px "Noto Sans Thai", sans-serif';
-          ctx.fillText(root.querySelector('#dsTitle').value, 500, 230);
-          ctx.font = '26px "Noto Sans Thai", sans-serif';
-          ctx.fillText(root.querySelector('#dsSub').value, 500, 300);
+          const titleSize = Math.max(28, Math.round(Math.min(W, H) * 0.085));
+          const subSize = Math.max(18, Math.round(titleSize * 0.54));
+          ctx.font = `bold ${titleSize}px "Noto Sans Thai", sans-serif`;
+          ctx.fillText(root.querySelector('#dsTitle').value, W / 2, H * 0.47);
+          ctx.font = `${subSize}px "Noto Sans Thai", sans-serif`;
+          ctx.fillText(root.querySelector('#dsSub').value, W / 2, H * 0.47 + titleSize * 1.35);
         }
-        ['#dsTitle', '#dsSub', '#dsC1', '#dsC2'].forEach(sel => root.querySelector(sel).oninput = draw);
-        root.querySelector('#dsDl').onclick = () => triggerDownload(c.toDataURL('image/png'), 'banner.png');
+        ['#dsPreset', '#dsTitle', '#dsSub', '#dsC1', '#dsC2'].forEach(sel => root.querySelector(sel).oninput = draw);
+        root.querySelector('#dsDl').onclick = () => triggerDownload(c.toDataURL('image/png'), `banner_${c.width}x${c.height}.png`);
         draw();
+      },
+
+      'photo-collage': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="pcgFiles" accept="image/*" multiple><div class="dropzone-title">เลือกรูปภาพ 2 ถึง 4 รูป เพื่อสร้างคอลลาจหรือภาพเปรียบเทียบ Before-After</div></label>
+          <div class="controls-row">
+            <div class="field"><label>รูปแบบการจัดวาง</label><select id="pcgLayout" class="select"><option value="lr">ซ้าย - ขวา (Before / After)</option><option value="tb">บน - ล่าง (Top / Bottom)</option><option value="grid">ตาราง 2×2 (สูงสุด 4 รูป)</option></select></div>
+            <div class="field" style="max-width:140px;"><label>ระยะขอบ (px)</label><input type="number" id="pcgGap" class="input" value="16" min="0" max="80"></div>
+            <div class="field" style="max-width:110px;"><label>สีพื้นขอบ</label><input type="color" id="pcgBg" class="input" value="#ffffff" style="height:40px;"></div>
+            <div class="field"><label>ป้ายกำกับ (เช่น BEFORE / AFTER)</label><input type="text" id="pcgLabels" class="input" placeholder="คั่นด้วยจุลภาค เช่น BEFORE, AFTER"></div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="pcgDl" disabled>📥 ดาวน์โหลดภาพคอลลาจ (PNG)</button>
+          </div>
+          <div class="preview-box"><canvas id="pcgC" style="max-width:100%; max-height:420px; border-radius:12px;"></canvas></div>
+        `;
+        let imgs = [];
+        const c = root.querySelector('#pcgC'), ctx = c.getContext('2d');
+        const drawCover = (img, x, y, w, h) => {
+          const scale = Math.max(w / img.width, h / img.height);
+          const sw = w / scale, sh = h / scale;
+          ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
+        };
+        const render = () => {
+          if (!imgs.length) return;
+          const layout = root.querySelector('#pcgLayout').value;
+          const gap = Math.max(0, parseInt(root.querySelector('#pcgGap').value, 10) || 0);
+          const bg = root.querySelector('#pcgBg').value;
+          const labels = root.querySelector('#pcgLabels').value.split(',').map(s => s.trim());
+
+          const cellW = 600, cellH = 600;
+          let cols = 2, rows = 1;
+          if (layout === 'tb') { cols = 1; rows = 2; }
+          else if (layout === 'grid') { cols = 2; rows = 2; }
+
+          c.width = cols * cellW + (cols + 1) * gap;
+          c.height = rows * cellH + (rows + 1) * gap;
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, c.width, c.height);
+
+          const count = cols * rows;
+          for (let i = 0; i < count; i++) {
+            const img = imgs[i % imgs.length];
+            const col = i % cols, row = Math.floor(i / cols);
+            const x = gap + col * (cellW + gap);
+            const y = gap + row * (cellH + gap);
+            drawCover(img, x, y, cellW, cellH);
+            if (labels[i]) {
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+              ctx.fillRect(x + 14, y + cellH - 54, Math.min(cellW - 28, labels[i].length * 16 + 32), 40);
+              ctx.fillStyle = '#ffffff';
+              ctx.font = 'bold 20px "Noto Sans Thai", sans-serif';
+              ctx.textAlign = 'left';
+              ctx.fillText(labels[i], x + 28, y + cellH - 27);
+            }
+          }
+          root.querySelector('#pcgDl').disabled = false;
+        };
+        root.querySelector('#pcgFiles').onchange = (e) => runSafe(async () => {
+          const files = Array.from(e.target.files || []).slice(0, 4);
+          if (!files.length) return;
+          imgs = [];
+          for (const f of files) imgs.push((await loadImageFile(f)).img);
+          render();
+          notify(`โหลดรูปภาพ ${imgs.length} รูปเรียบร้อย!`);
+        }, 'ไม่สามารถโหลดรูปภาพได้');
+        ['#pcgLayout', '#pcgGap', '#pcgBg', '#pcgLabels'].forEach(s => root.querySelector(s).oninput = render);
+        root.querySelector('#pcgDl').onclick = () => triggerDownload(c.toDataURL('image/png'), 'photo_collage.png');
+      },
+
+      'batch-watermark': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="bwFiles" accept="image/*" multiple><div class="dropzone-title">เลือกรูปภาพหลายรูปพร้อมกันเพื่อใส่ลายน้ำ & กรอบรูปอัตโนมัติ</div></label>
+          <div class="controls-row">
+            <div class="field" style="flex:2;"><label>ข้อความลายน้ำ (เว้นว่างได้หากต้องการใส่เฉพาะกรอบ)</label><input type="text" id="bwTxt" class="input" value="ใช้สำหรับติดต่อราชการเท่านั้น"></div>
+            <div class="field" style="max-width:200px;"><label>สไตล์กรอบรูป</label><select id="bwFrame" class="select"><option value="none">ไม่มีกรอบ</option><option value="border">กรอบขาวมาตรฐาน</option><option value="polaroid">กรอบโพลารอยด์ (ฐานกว้าง)</option></select></div>
+            <div class="field" style="max-width:110px;"><label>สีข้อความ</label><input type="color" id="bwCol" class="input" value="#dc2626" style="height:40px;"></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="bwRun">📦 ประมวลผลทั้งหมดและดาวน์โหลด (.ZIP)</button>
+          <div id="bwStatus" style="margin-top:10px; font-size:13px; color:var(--brand-dark);"></div>
+        `;
+        root.querySelector('#bwRun').onclick = () => runSafe(async () => {
+          const files = Array.from(root.querySelector('#bwFiles').files || []);
+          if (!files.length) return notify('กรุณาเลือกรูปภาพอย่างน้อย 1 รูป', 'error');
+          const txt = root.querySelector('#bwTxt').value.trim();
+          const frame = root.querySelector('#bwFrame').value;
+          const col = root.querySelector('#bwCol').value;
+          const status = root.querySelector('#bwStatus');
+          const zip = new JSZip();
+
+          for (let i = 0; i < files.length; i++) {
+            status.textContent = `⏳ กำลังประมวลผลรูปที่ ${i + 1} / ${files.length}...`;
+            const { img } = await loadImageFile(files[i]);
+            const padSide = frame === 'none' ? 0 : Math.round(Math.min(img.width, img.height) * 0.05);
+            const padBottom = frame === 'polaroid' ? Math.round(padSide * 3.2) : padSide;
+            const c = document.createElement('canvas');
+            c.width = img.width + padSide * 2;
+            c.height = img.height + padSide + padBottom;
+            const ctx = c.getContext('2d');
+            if (frame !== 'none') {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, c.width, c.height);
+            }
+            ctx.drawImage(img, padSide, padSide);
+            if (txt) {
+              ctx.save();
+              ctx.translate(padSide + img.width / 2, padSide + img.height / 2);
+              ctx.rotate(-0.42);
+              const fSize = Math.max(24, Math.round(img.width * 0.055));
+              ctx.font = `bold ${fSize}px "Noto Sans Thai", sans-serif`;
+              ctx.globalAlpha = 0.35;
+              ctx.fillStyle = col;
+              ctx.textAlign = 'center';
+              ctx.fillText(txt, 0, 0);
+              ctx.restore();
+            }
+            const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+            zip.file(`${String(i + 1).padStart(2, '0')}_${files[i].name.replace(/\.[^.]+$/, '')}.jpg`, blob);
+          }
+          downloadBlob(await zip.generateAsync({ type: 'blob' }), 'batch_watermarked_photos.zip');
+          status.textContent = `✅ ประมวลผลเสร็จสิ้นครบทั้ง ${files.length} รูป!`;
+          notify('ดาวน์โหลดไฟล์ ZIP เรียบร้อย!');
+        }, 'ไม่สามารถประมวลผลรูปภาพได้');
+      },
+
+      'image-censor': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="icnsFile" accept="image/*"><div class="dropzone-title">เลือกรูปสลิป บัตรประชาชน หรือภาพถ่าย แล้วลากเมาส์/นิ้วตีกรอบปิดบังข้อมูล</div></label>
+          <div class="controls-row">
+            <div class="field" style="max-width:210px;"><label>รูปแบบการเซ็นเซอร์</label><select id="icnsMode" class="select"><option value="blur">เบลอเนียน (Blur)</option><option value="pixel">โมเสกพิกเซล (Pixelate)</option><option value="black">แถบดำทึบ (Solid Bar)</option></select></div>
+            <button type="button" class="btn btn-secondary" id="icnsUndo" disabled>↩️ ย้อนกลับ 1 ขั้น</button>
+            <button type="button" class="btn btn-primary" id="icnsDl" disabled>📥 บันทึกรูปภาพ (PNG)</button>
+          </div>
+          <div class="preview-box"><canvas id="icnsC" style="max-width:100%; max-height:440px; cursor:crosshair; touch-action:none;"></canvas></div>
+        `;
+        const c = root.querySelector('#icnsC'), ctx = c.getContext('2d');
+        let baseImg = null, boxes = [], startPt = null, curPt = null;
+
+        const applyCensorBox = (b) => {
+          const x = Math.min(b.x1, b.x2), y = Math.min(b.y1, b.y2);
+          const w = Math.abs(b.x2 - b.x1), h = Math.abs(b.y2 - b.y1);
+          if (w < 4 || h < 4) return;
+          if (b.mode === 'black') {
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(x, y, w, h);
+          } else if (b.mode === 'blur') {
+            ctx.save();
+            ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+            ctx.filter = 'blur(14px)';
+            ctx.drawImage(c, x - 20, y - 20, w + 40, h + 40, x - 20, y - 20, w + 40, h + 40);
+            ctx.restore();
+          } else {
+            const block = Math.max(10, Math.round(Math.min(w, h) / 6));
+            const tmp = document.createElement('canvas');
+            tmp.width = Math.max(1, Math.ceil(w / block));
+            tmp.height = Math.max(1, Math.ceil(h / block));
+            tmp.getContext('2d').drawImage(c, x, y, w, h, 0, 0, tmp.width, tmp.height);
+            ctx.save();
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(tmp, 0, 0, tmp.width, tmp.height, x, y, w, h);
+            ctx.restore();
+          }
+        };
+
+        const redraw = () => {
+          if (!baseImg) return;
+          c.width = baseImg.width; c.height = baseImg.height;
+          ctx.drawImage(baseImg, 0, 0);
+          boxes.forEach(applyCensorBox);
+          if (startPt && curPt) {
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = Math.max(2, Math.round(c.width * 0.004));
+            ctx.setLineDash([8, 6]);
+            ctx.strokeRect(startPt.x, startPt.y, curPt.x - startPt.x, curPt.y - startPt.y);
+            ctx.setLineDash([]);
+          }
+          root.querySelector('#icnsUndo').disabled = boxes.length === 0;
+        };
+
+        const getPt = (e) => {
+          const r = c.getBoundingClientRect();
+          return {
+            x: (e.clientX - r.left) * (c.width / (r.width || c.width)),
+            y: (e.clientY - r.top) * (c.height / (r.height || c.height))
+          };
+        };
+
+        c.addEventListener('pointerdown', (e) => {
+          if (!baseImg) return;
+          e.preventDefault();
+          try { c.setPointerCapture(e.pointerId); } catch (_) {}
+          startPt = getPt(e);
+          curPt = startPt;
+        });
+        c.addEventListener('pointermove', (e) => {
+          if (!startPt) return;
+          e.preventDefault();
+          curPt = getPt(e);
+          redraw();
+        });
+        const endDrag = () => {
+          if (!startPt || !curPt) return;
+          boxes.push({ x1: startPt.x, y1: startPt.y, x2: curPt.x, y2: curPt.y, mode: root.querySelector('#icnsMode').value });
+          startPt = null; curPt = null;
+          redraw();
+        };
+        c.addEventListener('pointerup', endDrag);
+        c.addEventListener('pointercancel', endDrag);
+
+        root.querySelector('#icnsFile').onchange = (e) => runSafe(async () => {
+          if (!e.target.files[0]) return;
+          baseImg = (await loadImageFile(e.target.files[0])).img;
+          boxes = [];
+          redraw();
+          root.querySelector('#icnsDl').disabled = false;
+        }, 'ไม่สามารถโหลดรูปภาพได้');
+        root.querySelector('#icnsUndo').onclick = () => { boxes.pop(); redraw(); };
+        root.querySelector('#icnsDl').onclick = () => triggerDownload(c.toDataURL('image/png'), 'censored_image.png');
+      },
+
+      'id-photo-maker': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="idpFile" accept="image/*"><div class="dropzone-title">เลือกรูปถ่ายหน้าตรงเพื่อทำรูปติดบัตร หรือรูปโปรไฟล์วงกลม</div></label>
+          <div class="controls-row">
+            <div class="field"><label>รูปแบบรูปภาพ</label><select id="idpStyle" class="select"><option value="id-single">รูปติดบัตร 1.5 นิ้ว (เดี่ยว)</option><option value="id-sheet">ชุดรูปติดบัตร 6 ใบ บนกระดาษ 4×6 นิ้ว (พร้อมพิมพ์)</option><option value="circle">รูปโปรไฟล์วงกลม (Avatar PNG พื้นใส)</option></select></div>
+            <div class="field" style="max-width:170px;"><label>สีพื้นหลัง</label><select id="idpBg" class="select"><option value="#2563eb">สีฟ้าราชการ</option><option value="#1e3a8a">สีน้ำเงินเข้ม</option><option value="#ffffff">สีขาว</option></select></div>
+            <div class="field" style="max-width:170px;"><label>ปรับความสว่างใบหน้า</label><input type="range" id="idpBright" min="90" max="135" value="108"></div>
+            <button type="button" class="btn btn-primary" id="idpDl" disabled>📥 ดาวน์โหลดรูปภาพ</button>
+          </div>
+          <div class="preview-box" style="background:repeating-conic-gradient(#e2e8f0 0% 25%, #fff 0% 50%) 50% / 20px 20px;">
+            <canvas id="idpC" style="max-width:100%; max-height:380px;"></canvas>
+          </div>
+        `;
+        let imgObj = null;
+        const c = root.querySelector('#idpC'), ctx = c.getContext('2d');
+
+        const drawPortrait = (targetCtx, x, y, w, h, isCircle) => {
+          targetCtx.save();
+          targetCtx.beginPath();
+          if (isCircle) targetCtx.arc(x + w / 2, y + h / 2, Math.min(w, h) / 2, 0, Math.PI * 2);
+          else targetCtx.rect(x, y, w, h);
+          targetCtx.clip();
+
+          targetCtx.fillStyle = root.querySelector('#idpBg').value;
+          targetCtx.fillRect(x, y, w, h);
+
+          const scale = Math.max(w / imgObj.width, h / imgObj.height);
+          const sw = w / scale, sh = h / scale;
+          targetCtx.filter = `brightness(${root.querySelector('#idpBright').value}%) contrast(104%)`;
+          targetCtx.drawImage(imgObj, (imgObj.width - sw) / 2, (imgObj.height - sh) / 2, sw, sh, x, y, w, h);
+          targetCtx.restore();
+        };
+
+        const render = () => {
+          if (!imgObj) return;
+          const style = root.querySelector('#idpStyle').value;
+          if (style === 'circle') {
+            c.width = 600; c.height = 600;
+            ctx.clearRect(0, 0, 600, 600);
+            drawPortrait(ctx, 0, 0, 600, 600, true);
+          } else if (style === 'id-single') {
+            c.width = 450; c.height = 600;
+            drawPortrait(ctx, 0, 0, 450, 600, false);
+          } else {
+            c.width = 1800; c.height = 1200;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 1800, 1200);
+            const pw = 450, ph = 540, gapX = 112, gapY = 40;
+            for (let r = 0; r < 2; r++) {
+              for (let col = 0; col < 3; col++) {
+                const px = gapX + col * (pw + gapX);
+                const py = gapY + r * (ph + gapY);
+                drawPortrait(ctx, px, py, pw, ph, false);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(px, py, pw, ph);
+              }
+            }
+          }
+          root.querySelector('#idpDl').disabled = false;
+        };
+
+        root.querySelector('#idpFile').onchange = (e) => runSafe(async () => {
+          if (!e.target.files[0]) return;
+          imgObj = (await loadImageFile(e.target.files[0])).img;
+          render();
+        }, 'ไม่สามารถโหลดรูปภาพได้');
+        ['#idpStyle', '#idpBg', '#idpBright'].forEach(s => root.querySelector(s).oninput = render);
+        root.querySelector('#idpDl').onclick = () => triggerDownload(c.toDataURL('image/png'), 'id_avatar_photo.png');
+      },
+
+      'pro-photo-adjust': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="ppaFile" accept="image/*"><div class="dropzone-title">เลือกรูปภาพที่ต้องการปรับแสง สี ความคมชัด และหมุน/พลิกภาพ</div></label>
+          <div class="controls-row">
+            <div class="field"><label>ความสว่าง: <span id="ppaBVal">100%</span></label><input type="range" id="ppaB" min="50" max="160" value="100"></div>
+            <div class="field"><label>คอนทราสต์: <span id="ppaCVal">100%</span></label><input type="range" id="ppaC" min="50" max="160" value="100"></div>
+            <div class="field"><label>ความอิ่มสี: <span id="ppaSVal">100%</span></label><input type="range" id="ppaS" min="0" max="200" value="100"></div>
+            <div class="field"><label>โทนอุ่น (Sepia): <span id="ppaWVal">0%</span></label><input type="range" id="ppaW" min="0" max="80" value="0"></div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-secondary" id="ppaFlipH">↔️ พลิกซ้าย-ขวา</button>
+            <button type="button" class="btn btn-secondary" id="ppaRot">🔄 หมุน 90°</button>
+            <button type="button" class="btn btn-secondary" id="ppaCompare" disabled>👁️ กดค้างเทียบต้นฉบับ</button>
+            <button type="button" class="btn btn-secondary" id="ppaReset">↺ รีเซ็ตค่า</button>
+            <button type="button" class="btn btn-primary" id="ppaDl" disabled>📥 บันทึกรูปภาพ</button>
+          </div>
+          <div class="preview-box"><canvas id="ppaCvs" style="max-width:100%; max-height:420px; border-radius:12px;"></canvas></div>
+        `;
+        let imgObj = null, flipH = 1, rotDeg = 0, showOrig = false;
+        const c = root.querySelector('#ppaCvs'), ctx = c.getContext('2d');
+
+        const render = () => {
+          if (!imgObj) return;
+          const b = root.querySelector('#ppaB').value;
+          const ct = root.querySelector('#ppaC').value;
+          const s = root.querySelector('#ppaS').value;
+          const w = root.querySelector('#ppaW').value;
+          root.querySelector('#ppaBVal').textContent = b + '%';
+          root.querySelector('#ppaCVal').textContent = ct + '%';
+          root.querySelector('#ppaSVal').textContent = s + '%';
+          root.querySelector('#ppaWVal').textContent = w + '%';
+
+          const swap = rotDeg % 180 !== 0;
+          c.width = swap ? imgObj.height : imgObj.width;
+          c.height = swap ? imgObj.width : imgObj.height;
+
+          ctx.save();
+          ctx.translate(c.width / 2, c.height / 2);
+          ctx.rotate((rotDeg * Math.PI) / 180);
+          ctx.scale(flipH, 1);
+          ctx.filter = showOrig ? 'none' : `brightness(${b}%) contrast(${ct}%) saturate(${s}%) sepia(${w}%)`;
+          ctx.drawImage(imgObj, -imgObj.width / 2, -imgObj.height / 2);
+          ctx.restore();
+
+          root.querySelector('#ppaDl').disabled = false;
+          root.querySelector('#ppaCompare').disabled = false;
+        };
+
+        root.querySelector('#ppaFile').onchange = (e) => runSafe(async () => {
+          if (!e.target.files[0]) return;
+          imgObj = (await loadImageFile(e.target.files[0])).img;
+          flipH = 1; rotDeg = 0;
+          render();
+        }, 'ไม่สามารถโหลดรูปภาพได้');
+
+        ['#ppaB', '#ppaC', '#ppaS', '#ppaW'].forEach(sel => root.querySelector(sel).oninput = render);
+        root.querySelector('#ppaFlipH').onclick = () => { flipH *= -1; render(); };
+        root.querySelector('#ppaRot').onclick = () => { rotDeg = (rotDeg + 90) % 360; render(); };
+        root.querySelector('#ppaReset').onclick = () => {
+          root.querySelector('#ppaB').value = 100;
+          root.querySelector('#ppaC').value = 100;
+          root.querySelector('#ppaS').value = 100;
+          root.querySelector('#ppaW').value = 0;
+          flipH = 1; rotDeg = 0;
+          render();
+        };
+        const cmpBtn = root.querySelector('#ppaCompare');
+        cmpBtn.onpointerdown = () => { showOrig = true; render(); };
+        cmpBtn.onpointerup = () => { showOrig = false; render(); };
+        cmpBtn.onpointerleave = () => { if (showOrig) { showOrig = false; render(); } };
+        root.querySelector('#ppaDl').onclick = () => triggerDownload(c.toDataURL('image/png'), 'adjusted_photo.png');
       },
 
       'pdf-sign': (root) => {
         root.innerHTML = [
           '<div class="controls-row">',
-            '<div class="field" style="max-width:160px;"><label>สีปากกา</label><select id="sigCol" class="select"><option value="#1d4ed8">น้ำเงินราชการ</option><option value="#0f172a">ดำ</option></select></div>',
-            '<div class="field" style="max-width:150px;"><label>ความหนาเส้น</label><input type="range" id="sigWidth" min="1.5" max="8" step="0.5" value="3"></div>',
+            '<div class="field" style="max-width:170px;"><label>สีปากกาลัด</label><select id="sigCol" class="select"><option value="#1d4ed8">น้ำเงินราชการ</option><option value="#0f172a">ดำ</option><option value="#dc2626">แดง</option><option value="#059669">เขียว</option><option value="custom">เลือกสีเอง...</option></select></div>',
+            '<div class="field" style="max-width:95px;"><label>สีอิสระ</label><input type="color" id="sigColorPicker" class="input" value="#1d4ed8" style="height:40px; padding:4px;"></div>',
+            '<div class="field" style="max-width:165px;"><label>ขนาดเส้น: <span id="sigWidthVal">3.0</span> px</label><input type="range" id="sigWidth" min="1" max="12" step="0.5" value="3"></div>',
+            '<div class="field" style="max-width:175px;"><label>ตำแหน่งวางลายเซ็น</label><select id="sigPos" class="select"><option value="br">มุมล่างขวา</option><option value="bc">กึ่งกลางด้านล่าง</option><option value="bl">มุมล่างซ้าย</option><option value="tr">มุมบนขวา</option></select></div>',
+            '<div class="field" style="max-width:155px;"><label>หน้าที่ต้องการเซ็น</label><select id="sigTargetPage" class="select"><option value="last">หน้าสุดท้าย</option><option value="first">หน้าแรก</option><option value="all">ทุกหน้า</option></select></div>',
+            '<button type="button" class="btn btn-secondary" id="sigUndo">↩️ ย้อนกลับ</button>',
             '<button type="button" class="btn btn-secondary" id="sigClr">ล้างลายเซ็น</button>',
-            '<button type="button" class="btn btn-secondary" id="sigPng">โหลดเฉพาะลายเซ็น PNG</button>',
+            '<button type="button" class="btn btn-primary" id="sigSavePreset">💾 บันทึกลายเซ็นประจำ</button>',
+            '<button type="button" class="btn btn-secondary" id="sigPng">โหลดลายเซ็น PNG</button>',
           '</div>',
-          '<div id="sigBox" style="border:2px dashed #cbd5e1; border-radius:12px; height:180px; background:#fff; margin-bottom:14px; overflow:hidden;">',
+          '<div id="sigSavedBar" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;"></div>',
+          '<div id="sigBox" style="border:2px dashed #cbd5e1; border-radius:12px; height:170px; background:#fff; margin-bottom:14px; overflow:hidden;">',
             '<canvas id="sigPad" style="display:block; width:100%; height:100%; cursor:crosshair; touch-action:none;"></canvas>',
           '</div>',
           '<label class="dropzone" id="sigDropzone">',
             '<input type="file" id="sigDoc" accept="application/pdf,image/*">',
             '<div class="dropzone-title">ลากไฟล์ PDF หรือรูปภาพมาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</div>',
-            '<div class="dropzone-sub">ประทับลายเซ็นลงมุมล่างขวาอัตโนมัติและดาวน์โหลดเอกสาร</div>',
+            '<div class="dropzone-sub">แสดงตัวอย่างตำแหน่งประทับลายเซ็นแบบเรียลไทม์ก่อนดาวน์โหลด</div>',
           '</label>',
+          '<div class="preview-box" id="sigDocPreviewWrap" style="display:none; margin-bottom:14px;">',
+            '<div style="font-size:12.5px; font-weight:700; color:var(--brand-dark); margin-bottom:8px;">👁️ ตัวอย่างตำแหน่งลายเซ็นบนเอกสาร</div>',
+            '<canvas id="sigDocPreview" style="max-width:100%; max-height:320px; border-radius:8px; border:1px solid var(--border);"></canvas>',
+          '</div>',
           '<button type="button" class="btn btn-primary" id="sigApply">✍️ ประทับลายเซ็นและดาวน์โหลดเอกสาร</button>'
         ].join('');
 
         const box = root.querySelector('#sigBox');
         const pad = root.querySelector('#sigPad');
         const pctx = pad.getContext('2d');
+        const sigColSel = root.querySelector('#sigCol');
+        const sigColorPicker = root.querySelector('#sigColorPicker');
+        const sigWidthIn = root.querySelector('#sigWidth');
+        const sigWidthVal = root.querySelector('#sigWidthVal');
 
         let cssW = 600;
-        let cssH = 180;
+        let cssH = 170;
         let drawing = false;
         let activePointerId = null;
-        let hasStroke = false;
+        let strokes = [];
+        let currentStroke = null;
+        let docPreviewCanvas = null;
+        const SAVED_SIG_KEY = 'my_tools_saved_signatures_v1';
 
-        const resizePad = (keepContent = true) => {
+        const loadSavedSignatures = () => {
+          try {
+            const parsed = JSON.parse(safeStorageGet(SAVED_SIG_KEY, '[]'));
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (_) {
+            return [];
+          }
+        };
+
+        const persistSavedSignatures = (list) => {
+          safeStorageSet(SAVED_SIG_KEY, JSON.stringify(list.slice(0, 8)));
+        };
+
+        const renderSavedSignatureBar = () => {
+          const bar = root.querySelector('#sigSavedBar');
+          const list = loadSavedSignatures();
+          if (!list.length) {
+            bar.innerHTML = '<span style="font-size:12px; color:var(--muted);">💡 ยังไม่มีลายเซ็นที่บันทึกไว้ — วาดลายเซ็นแล้วกด "บันทึกลายเซ็นประจำ" เพื่อเรียกใช้ครั้งถัดไป</span>';
+            return;
+          }
+
+          bar.innerHTML = '<span style="font-size:12.5px; font-weight:800; color:var(--brand-dark);">⭐ ลายเซ็นประจำ:</span>' + list.map((item, idx) =>
+            '<span style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; border:1px solid var(--border-hover); background:var(--surface); font-size:12.5px;">' +
+              '<img src="' + escapeHtml(item.dataUrl) + '" alt="' + escapeHtml(item.name) + '" style="height:22px; max-width:64px; object-fit:contain; background:#fff; border-radius:4px; padding:1px 3px;">' +
+              '<button type="button" class="btn btn-secondary" data-use-sig="' + idx + '" style="padding:2px 8px; font-size:11.5px;">ใช้</button>' +
+              '<button type="button" class="btn btn-danger" data-del-sig="' + idx + '" style="padding:2px 6px; font-size:11.5px;">×</button>' +
+            '</span>'
+          ).join('');
+
+          bar.querySelectorAll('[data-use-sig]').forEach((btn) => {
+            btn.onclick = () => {
+              const chosen = list[Number(btn.dataset.useSig)];
+              if (!chosen || !chosen.dataUrl) return;
+              const img = new Image();
+              img.onload = () => {
+                strokes = [];
+                currentStroke = null;
+                redrawAllStrokes();
+                pctx.save();
+                pctx.setTransform(1, 0, 0, 1, 0, 0);
+                pctx.drawImage(img, 0, 0, pad.width, pad.height);
+                pctx.restore();
+                // บันทึกเป็น stroke พิเศษแบบรูปภาพเพื่อให้ render บนกระดานและตัวอย่างเอกสารได้ต่อเนื่อง
+                strokes.push({
+                  type: 'image',
+                  img,
+                  color: getCurrentColor(),
+                  width: getCurrentWidth(),
+                  points: []
+                });
+                redrawAllStrokes();
+                updateDocPreview();
+                notify('เรียกลายเซ็น "' + chosen.name + '" มาใช้งานแล้ว');
+              };
+              img.src = chosen.dataUrl;
+            };
+          });
+
+          bar.querySelectorAll('[data-del-sig]').forEach((btn) => {
+            btn.onclick = () => {
+              const idx = Number(btn.dataset.delSig);
+              const next = list.filter((_, i) => i !== idx);
+              persistSavedSignatures(next);
+              renderSavedSignatureBar();
+              notify('ลบลายเซ็นที่บันทึกไว้แล้ว');
+            };
+          });
+        };
+
+        const getCurrentColor = () => sigColorPicker.value || '#1d4ed8';
+        const getCurrentWidth = () => parseFloat(sigWidthIn.value) || 3;
+
+        const redrawAllStrokes = () => {
+          pctx.save();
+          pctx.setTransform(1, 0, 0, 1, 0, 0);
+          pctx.clearRect(0, 0, pad.width, pad.height);
+          pctx.restore();
+
+          pctx.lineCap = 'round';
+          pctx.lineJoin = 'round';
+
+          for (const st of strokes) {
+            if (st.type === 'image' && st.img) {
+              pctx.drawImage(st.img, 0, 0, cssW, cssH);
+              continue;
+            }
+            if (!st.points || !st.points.length) continue;
+            pctx.strokeStyle = st.color;
+            pctx.lineWidth = st.width;
+            pctx.beginPath();
+            pctx.moveTo(st.points[0].x, st.points[0].y);
+            if (st.points.length === 1) {
+              pctx.lineTo(st.points[0].x + 0.01, st.points[0].y + 0.01);
+            } else {
+              for (let i = 1; i < st.points.length; i++) {
+                pctx.lineTo(st.points[i].x, st.points[i].y);
+              }
+            }
+            pctx.stroke();
+          }
+        };
+
+        const updateDocPreview = () => {
+          const prevWrap = root.querySelector('#sigDocPreviewWrap');
+          const prevCvs = root.querySelector('#sigDocPreview');
+          if (!docPreviewCanvas) { prevWrap.style.display = 'none'; return; }
+          prevWrap.style.display = 'block';
+          prevCvs.width = docPreviewCanvas.width;
+          prevCvs.height = docPreviewCanvas.height;
+          const ctx = prevCvs.getContext('2d');
+          ctx.drawImage(docPreviewCanvas, 0, 0);
+
+          const pos = root.querySelector('#sigPos').value;
+          const sw = Math.min(200, Math.round(prevCvs.width * 0.28));
+          const sh = Math.round(sw * (cssH / cssW));
+          const m = Math.round(prevCvs.width * 0.04);
+          const coords = {
+            br: { x: prevCvs.width - sw - m, y: prevCvs.height - sh - m },
+            bc: { x: (prevCvs.width - sw) / 2, y: prevCvs.height - sh - m },
+            bl: { x: m, y: prevCvs.height - sh - m },
+            tr: { x: prevCvs.width - sw - m, y: m }
+          }[pos] || { x: prevCvs.width - sw - m, y: prevCvs.height - sh - m };
+
+          ctx.save();
+          ctx.strokeStyle = '#0d9488';
+          ctx.setLineDash([5, 4]);
+          ctx.strokeRect(coords.x, coords.y, sw, sh);
+          ctx.restore();
+          if (strokes.length > 0) ctx.drawImage(pad, coords.x, coords.y, sw, sh);
+        };
+
+        const resizePad = () => {
           const rect = box.getBoundingClientRect();
           const nextW = Math.max(240, Math.floor(rect.width) || 600);
-          const nextH = Math.max(140, Math.floor(rect.height) || 180);
+          const nextH = Math.max(140, Math.floor(rect.height) || 170);
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-          let snapshot = null;
-          if (keepContent && hasStroke && pad.width > 0 && pad.height > 0) {
-            snapshot = document.createElement('canvas');
-            snapshot.width = pad.width;
-            snapshot.height = pad.height;
-            snapshot.getContext('2d').drawImage(pad, 0, 0);
+          const scaleX = cssW > 0 ? nextW / cssW : 1;
+          const scaleY = cssH > 0 ? nextH / cssH : 1;
+          if (strokes.length > 0 && (scaleX !== 1 || scaleY !== 1)) {
+            strokes.forEach(st => st.points.forEach(pt => {
+              pt.x *= scaleX;
+              pt.y *= scaleY;
+            }));
           }
 
           cssW = nextW;
@@ -1434,20 +2470,12 @@
           pad.width = Math.floor(nextW * dpr);
           pad.height = Math.floor(nextH * dpr);
           pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          pctx.lineCap = 'round';
-          pctx.lineJoin = 'round';
-
-          if (snapshot) {
-            pctx.save();
-            pctx.setTransform(1, 0, 0, 1, 0, 0);
-            pctx.drawImage(snapshot, 0, 0, pad.width, pad.height);
-            pctx.restore();
-          }
+          redrawAllStrokes();
         };
 
-        resizePad(false);
-        requestAnimationFrame(() => resizePad(false));
-        const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => resizePad(true)) : null;
+        resizePad();
+        requestAnimationFrame(() => resizePad());
+        const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => resizePad()) : null;
         if (ro) ro.observe(box);
 
         const getLocalPos = (e) => {
@@ -1458,9 +2486,34 @@
           };
         };
 
-        const applyPenStyle = () => {
-          pctx.strokeStyle = root.querySelector('#sigCol').value;
-          pctx.lineWidth = parseFloat(root.querySelector('#sigWidth').value) || 3;
+        sigColSel.onchange = () => {
+          if (sigColSel.value !== 'custom') {
+            sigColorPicker.value = sigColSel.value;
+          }
+          if (strokes.length > 0) {
+            strokes.forEach(st => { st.color = getCurrentColor(); });
+            redrawAllStrokes();
+            updateDocPreview();
+          }
+        };
+
+        sigColorPicker.oninput = () => {
+          sigColSel.value = 'custom';
+          if (strokes.length > 0) {
+            strokes.forEach(st => { st.color = getCurrentColor(); });
+            redrawAllStrokes();
+            updateDocPreview();
+          }
+        };
+
+        sigWidthIn.oninput = () => {
+          const w = getCurrentWidth();
+          sigWidthVal.textContent = w.toFixed(1);
+          if (strokes.length > 0) {
+            strokes.forEach(st => { st.width = w; });
+            redrawAllStrokes();
+            updateDocPreview();
+          }
         };
 
         pad.addEventListener('pointerdown', (e) => {
@@ -1469,22 +2522,17 @@
           try { pad.setPointerCapture(e.pointerId); } catch (_) {}
           activePointerId = e.pointerId;
           drawing = true;
-          hasStroke = true;
-          applyPenStyle();
           const pt = getLocalPos(e);
-          pctx.beginPath();
-          pctx.moveTo(pt.x, pt.y);
-          pctx.lineTo(pt.x + 0.01, pt.y + 0.01);
-          pctx.stroke();
+          currentStroke = { color: getCurrentColor(), width: getCurrentWidth(), points: [pt] };
+          strokes.push(currentStroke);
+          redrawAllStrokes();
         });
 
         pad.addEventListener('pointermove', (e) => {
-          if (!drawing || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+          if (!drawing || !currentStroke || (activePointerId !== null && e.pointerId !== activePointerId)) return;
           e.preventDefault();
-          applyPenStyle();
-          const pt = getLocalPos(e);
-          pctx.lineTo(pt.x, pt.y);
-          pctx.stroke();
+          currentStroke.points.push(getLocalPos(e));
+          redrawAllStrokes();
         });
 
         const stopStroke = (e) => {
@@ -1492,37 +2540,74 @@
           if (activePointerId !== null && e && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
           drawing = false;
           activePointerId = null;
-          pctx.closePath();
+          currentStroke = null;
+          updateDocPreview();
         };
 
         pad.addEventListener('pointerup', stopStroke);
         pad.addEventListener('pointercancel', stopStroke);
 
+        root.querySelector('#sigPos').onchange = updateDocPreview;
+
+        root.querySelector('#sigUndo').onclick = () => {
+          if (!strokes.length) return;
+          strokes.pop();
+          redrawAllStrokes();
+          updateDocPreview();
+        };
+
         root.querySelector('#sigClr').onclick = () => {
-          pctx.save();
-          pctx.setTransform(1, 0, 0, 1, 0, 0);
-          pctx.clearRect(0, 0, pad.width, pad.height);
-          pctx.restore();
-          hasStroke = false;
+          strokes = [];
+          currentStroke = null;
+          redrawAllStrokes();
+          updateDocPreview();
           notify('ล้างลายเซ็นแล้ว');
         };
 
         root.querySelector('#sigPng').onclick = () => {
-          if (!hasStroke) return notify('กรุณาวาดลายเซ็นก่อนดาวน์โหลด', 'error');
+          if (!strokes.length) return notify('กรุณาวาดลายเซ็นก่อนดาวน์โหลด', 'error');
           triggerDownload(pad.toDataURL('image/png'), 'signature.png');
           notify('ดาวน์โหลดไฟล์ลายเซ็น PNG แล้ว');
         };
+
+        root.querySelector('#sigSavePreset').onclick = () => {
+          if (!strokes.length) return notify('กรุณาวาดลายเซ็นก่อนบันทึก', 'error');
+          const list = loadSavedSignatures();
+          const label = 'ลายเซ็น ' + (list.length + 1);
+          const dataUrl = pad.toDataURL('image/png');
+          list.unshift({ name: label, dataUrl });
+          persistSavedSignatures(list);
+          renderSavedSignatureBar();
+          notify('บันทึก "' + label + '" ไว้ใช้ประจำแล้ว');
+        };
+
+        renderSavedSignatureBar();
 
         const dropzone = root.querySelector('#sigDropzone');
         const fileInput = root.querySelector('#sigDoc');
         let selectedDocFile = null;
 
-        const setDocFile = (f) => {
+        const setDocFile = (f) => runSafe(async () => {
           if (!f) return;
           selectedDocFile = f;
           dropzone.querySelector('.dropzone-title').textContent = 'เลือกไฟล์แล้ว: ' + f.name;
+          const baseCvs = document.createElement('canvas');
+          if ((f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) && window.pdfjsLib) {
+            const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+            const page = await pdf.getPage(pdf.numPages);
+            const vp = page.getViewport({ scale: 0.7 });
+            baseCvs.width = vp.width; baseCvs.height = vp.height;
+            await page.render({ canvasContext: baseCvs.getContext('2d'), viewport: vp }).promise;
+          } else {
+            const { img } = await loadImageFile(f);
+            const s = Math.min(1, 700 / img.width);
+            baseCvs.width = Math.round(img.width * s); baseCvs.height = Math.round(img.height * s);
+            baseCvs.getContext('2d').drawImage(img, 0, 0, baseCvs.width, baseCvs.height);
+          }
+          docPreviewCanvas = baseCvs;
+          updateDocPreview();
           notify('พร้อมประทับลายเซ็นลงใน ' + f.name);
-        };
+        }, 'ไม่สามารถแสดงตัวอย่างไฟล์ได้');
 
         dropzone.addEventListener('dragover', (e) => {
           e.preventDefault();
@@ -1547,15 +2632,27 @@
         root.querySelector('#sigApply').onclick = () => runSafe(async () => {
           const f = selectedDocFile || (fileInput.files && fileInput.files[0]);
           if (!f) return notify('กรุณาเลือกไฟล์ PDF หรือรูปภาพก่อน', 'error');
-          if (!hasStroke) return notify('กรุณาวาดลายเซ็นในกรอบก่อนประทับลงเอกสาร', 'error');
+          if (!strokes.length) return notify('กรุณาวาดลายเซ็นในกรอบก่อนประทับลงเอกสาร', 'error');
 
+          const pos = root.querySelector('#sigPos').value;
+          const targetMode = root.querySelector('#sigTargetPage').value;
           const sigDataUrl = pad.toDataURL('image/png');
           if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
             const pdfDoc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
             const sigImg = await pdfDoc.embedPng(sigDataUrl);
-            const lastPage = pdfDoc.getPages().at(-1);
-            const { width } = lastPage.getSize();
-            lastPage.drawImage(sigImg, { x: width - 200, y: 50, width: 150, height: 60 });
+            const pages = pdfDoc.getPages();
+            const targetPages = targetMode === 'all' ? pages : (targetMode === 'first' ? [pages[0]] : [pages.at(-1)]);
+            targetPages.forEach(pg => {
+              const { width, height } = pg.getSize();
+              const sw = 150, sh = 60, padM = 45;
+              const coords = {
+                br: { x: width - sw - padM, y: padM },
+                bc: { x: (width - sw) / 2, y: padM },
+                bl: { x: padM, y: padM },
+                tr: { x: width - sw - padM, y: height - sh - padM }
+              }[pos] || { x: width - sw - padM, y: padM };
+              pg.drawImage(sigImg, { x: coords.x, y: coords.y, width: sw, height: sh });
+            });
             downloadBlob(new Blob([await pdfDoc.save()], { type: 'application/pdf' }), 'signed_' + f.name);
             notify('ลงนามในไฟล์ PDF เรียบร้อยแล้ว!');
           } else {
@@ -1567,12 +2664,376 @@
             ctx.drawImage(img, 0, 0);
             const sw = Math.min(260, Math.round(img.width * 0.28));
             const sh = Math.round(sw * (cssH / cssW));
-            ctx.drawImage(pad, img.width - sw - 24, img.height - sh - 24, sw, sh);
+            const coords = {
+              br: { x: img.width - sw - 24, y: img.height - sh - 24 },
+              bc: { x: (img.width - sw) / 2, y: img.height - sh - 24 },
+              bl: { x: 24, y: img.height - sh - 24 },
+              tr: { x: img.width - sw - 24, y: 24 }
+            }[pos] || { x: img.width - sw - 24, y: img.height - sh - 24 };
+            ctx.drawImage(pad, coords.x, coords.y, sw, sh);
             triggerDownload(c.toDataURL('image/jpeg', 0.92), 'signed_image.jpg');
             notify('ลงนามในรูปภาพเรียบร้อยแล้ว!');
           }
         }, 'เกิดข้อผิดพลาดในการประมวลผล PDF');
       },
+
+      'pdf-certified-copy': (root) => {
+        const todayTh = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="pccFile" accept="application/pdf,image/*"><div class="dropzone-title">เลือกสำเนาบัตรประชาชน ทะเบียนบ้าน หรือเอกสาร (PDF / รูปภาพ)</div></label>
+          <div class="controls-row">
+            <div class="field" style="flex:2;"><label>วัตถุประสงค์การใช้เอกสาร</label><input type="text" id="pccPurpose" class="input" value="ใช้สำหรับสมัครงาน / ติดต่อราชการเท่านั้น"></div>
+            <div class="field"><label>ชื่อผู้ลงนามรับรอง</label><input type="text" id="pccSigner" class="input" value="(ลงชื่อ) นายสมชาย ใจดี"></div>
+            <div class="field" style="max-width:170px;"><label>วันที่กำกับ</label><input type="text" id="pccDate" class="input" value="${todayTh}"></div>
+            <div class="field" style="max-width:120px;"><label>สีหมึก</label><select id="pccColor" class="select"><option value="#1d4ed8">น้ำเงิน</option><option value="#0f172a">ดำ</option><option value="#dc2626">แดง</option></select></div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="pccDl" disabled>📥 ประทับตราขีดคร่อมและดาวน์โหลด</button>
+          </div>
+          <div class="preview-box"><canvas id="pccC" style="max-width:100%; max-height:420px; border-radius:10px; border:1px solid var(--border);"></canvas></div>
+        `;
+        let baseImgCanvas = null, isPdf = false, origFile = null;
+        const c = root.querySelector('#pccC'), ctx = c.getContext('2d');
+
+        const drawStampOnCanvas = (targetCvs) => {
+          const tctx = targetCvs.getContext('2d');
+          const W = targetCvs.width, H = targetCvs.height;
+          const col = root.querySelector('#pccColor').value;
+          const purpose = root.querySelector('#pccPurpose').value.trim();
+          const signer = root.querySelector('#pccSigner').value.trim();
+          const dateStr = root.querySelector('#pccDate').value.trim();
+
+          tctx.save();
+          tctx.translate(W * 0.52, H * 0.54);
+          tctx.rotate(-0.42);
+          tctx.strokeStyle = col;
+          tctx.fillStyle = col;
+          tctx.globalAlpha = 0.85;
+          const lineW = Math.max(2, Math.round(W * 0.004));
+          tctx.lineWidth = lineW;
+          const span = Math.round(W * 0.55);
+          const fSize = Math.max(16, Math.round(W * 0.028));
+
+          tctx.beginPath();
+          tctx.moveTo(-span / 2, -fSize * 2.1); tctx.lineTo(span / 2, -fSize * 2.1);
+          tctx.moveTo(-span / 2, fSize * 2.4); tctx.lineTo(span / 2, fSize * 2.4);
+          tctx.stroke();
+
+          tctx.textAlign = 'center';
+          tctx.font = `bold ${Math.round(fSize * 1.15)}px "Noto Sans Thai", sans-serif`;
+          tctx.fillText('สำเนาถูกต้อง', 0, -fSize * 0.75);
+          tctx.font = `bold ${fSize}px "Noto Sans Thai", sans-serif`;
+          tctx.fillText(purpose, 0, fSize * 0.45);
+          tctx.font = `${Math.round(fSize * 0.9)}px "Noto Sans Thai", sans-serif`;
+          tctx.fillText(`${signer}   วันที่ ${dateStr}`, 0, fSize * 1.65);
+          tctx.restore();
+        };
+
+        const render = () => {
+          if (!baseImgCanvas) return;
+          c.width = baseImgCanvas.width; c.height = baseImgCanvas.height;
+          ctx.drawImage(baseImgCanvas, 0, 0);
+          drawStampOnCanvas(c);
+          root.querySelector('#pccDl').disabled = false;
+        };
+
+        root.querySelector('#pccFile').onchange = (e) => runSafe(async () => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          origFile = f;
+          isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+          const tmp = document.createElement('canvas');
+          if (isPdf) {
+            const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+            const page = await pdf.getPage(1);
+            const vp = page.getViewport({ scale: 1.5 });
+            tmp.width = vp.width; tmp.height = vp.height;
+            await page.render({ canvasContext: tmp.getContext('2d'), viewport: vp }).promise;
+          } else {
+            const { img } = await loadImageFile(f);
+            tmp.width = img.width; tmp.height = img.height;
+            tmp.getContext('2d').drawImage(img, 0, 0);
+          }
+          baseImgCanvas = tmp;
+          render();
+        }, 'ไม่สามารถโหลดเอกสารได้');
+
+        ['#pccPurpose', '#pccSigner', '#pccDate', '#pccColor'].forEach(s => root.querySelector(s).oninput = render);
+
+        root.querySelector('#pccDl').onclick = () => runSafe(async () => {
+          if (!baseImgCanvas) return;
+          if (isPdf) {
+            const pdfDoc = await PDFLib.PDFDocument.create();
+            const jpgBytes = dataUrlToUint8Array(c.toDataURL('image/jpeg', 0.92));
+            const jpgImg = await pdfDoc.embedJpg(jpgBytes);
+            const page = pdfDoc.addPage([c.width, c.height]);
+            page.drawImage(jpgImg, { x: 0, y: 0, width: c.width, height: c.height });
+            downloadBlob(new Blob([await pdfDoc.save()], { type: 'application/pdf' }), 'certified_' + (origFile?.name || 'doc.pdf'));
+          } else {
+            triggerDownload(c.toDataURL('image/jpeg', 0.92), 'certified_copy.jpg');
+          }
+          notify('ประทับรับรองสำเนาถูกต้องและดาวน์โหลดสำเร็จ!');
+        }, 'ไม่สามารถบันทึกเอกสารได้');
+      },
+
+      'pdf-redact': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="prdFile" accept="application/pdf"><div class="dropzone-title">เลือกไฟล์ PDF แล้วลากเมาส์/นิ้วตีกรอบปิดบังข้อมูลลับถาวร</div></label>
+          <div class="controls-row">
+            <div class="field" style="max-width:180px;"><label>เลือกหน้าเอกสาร</label><select id="prdPageSel" class="select" disabled></select></div>
+            <button type="button" class="btn btn-secondary" id="prdUndo" disabled>↩️ ลบกรอบล่าสุดในหน้านี้</button>
+            <button type="button" class="btn btn-primary" id="prdRun" disabled>🖤 บันทึก PDF ที่ปิดบังข้อมูลแล้ว</button>
+          </div>
+          <div class="preview-box"><canvas id="prdC" style="max-width:100%; max-height:460px; cursor:crosshair; touch-action:none; border:1px solid var(--border);"></canvas></div>
+        `;
+        let pdfDocJs = null, srcBytes = null, curPage = 1, basePageCanvas = null;
+        const boxesByPage = {};
+        let dragStart = null, dragCur = null;
+        const c = root.querySelector('#prdC'), ctx = c.getContext('2d');
+
+        const redraw = () => {
+          if (!basePageCanvas) return;
+          c.width = basePageCanvas.width; c.height = basePageCanvas.height;
+          ctx.drawImage(basePageCanvas, 0, 0);
+          const list = boxesByPage[curPage] || [];
+          ctx.fillStyle = '#000000';
+          list.forEach(b => ctx.fillRect(b.x, b.y, b.w, b.h));
+          if (dragStart && dragCur) {
+            ctx.fillStyle = 'rgba(0,0,0,0.75)';
+            ctx.fillRect(Math.min(dragStart.x, dragCur.x), Math.min(dragStart.y, dragCur.y), Math.abs(dragCur.x - dragStart.x), Math.abs(dragCur.y - dragStart.y));
+          }
+          root.querySelector('#prdUndo').disabled = list.length === 0;
+        };
+
+        const loadPagePreview = async (pageNum) => {
+          curPage = pageNum;
+          const page = await pdfDocJs.getPage(pageNum);
+          const vp = page.getViewport({ scale: 1.4 });
+          const tmp = document.createElement('canvas');
+          tmp.width = vp.width; tmp.height = vp.height;
+          await page.render({ canvasContext: tmp.getContext('2d'), viewport: vp }).promise;
+          basePageCanvas = tmp;
+          redraw();
+        };
+
+        const getPt = (e) => {
+          const r = c.getBoundingClientRect();
+          return { x: (e.clientX - r.left) * (c.width / (r.width || c.width)), y: (e.clientY - r.top) * (c.height / (r.height || c.height)) };
+        };
+
+        c.addEventListener('pointerdown', (e) => {
+          if (!basePageCanvas) return;
+          e.preventDefault();
+          try { c.setPointerCapture(e.pointerId); } catch (_) {}
+          dragStart = getPt(e); dragCur = dragStart;
+        });
+        c.addEventListener('pointermove', (e) => {
+          if (!dragStart) return;
+          e.preventDefault();
+          dragCur = getPt(e); redraw();
+        });
+        const endBox = () => {
+          if (!dragStart || !dragCur) return;
+          const x = Math.min(dragStart.x, dragCur.x), y = Math.min(dragStart.y, dragCur.y);
+          const w = Math.abs(dragCur.x - dragStart.x), h = Math.abs(dragCur.y - dragStart.y);
+          if (w > 4 && h > 4) {
+            if (!boxesByPage[curPage]) boxesByPage[curPage] = [];
+            boxesByPage[curPage].push({ x, y, w, h, cw: c.width, ch: c.height });
+          }
+          dragStart = null; dragCur = null; redraw();
+        };
+        c.addEventListener('pointerup', endBox);
+        c.addEventListener('pointercancel', endBox);
+
+        root.querySelector('#prdFile').onchange = (e) => runSafe(async () => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          srcBytes = new Uint8Array(await f.arrayBuffer());
+          pdfDocJs = await pdfjsLib.getDocument({ data: srcBytes.slice(0) }).promise;
+          const sel = root.querySelector('#prdPageSel');
+          sel.innerHTML = Array.from({ length: pdfDocJs.numPages }, (_, i) => `<option value="${i + 1}">หน้า ${i + 1} / ${pdfDocJs.numPages}</option>`).join('');
+          sel.disabled = false;
+          root.querySelector('#prdRun').disabled = false;
+          await loadPagePreview(1);
+        }, 'ไม่สามารถโหลดไฟล์ PDF ได้');
+
+        root.querySelector('#prdPageSel').onchange = (e) => loadPagePreview(Number(e.target.value));
+        root.querySelector('#prdUndo').onclick = () => { if (boxesByPage[curPage]) { boxesByPage[curPage].pop(); redraw(); } };
+
+        root.querySelector('#prdRun').onclick = () => runSafe(async () => {
+          if (!srcBytes) return;
+          const outDoc = await PDFLib.PDFDocument.create();
+          for (let i = 1; i <= pdfDocJs.numPages; i++) {
+            const page = await pdfDocJs.getPage(i);
+            const vp = page.getViewport({ scale: 1.5 });
+            const tmp = document.createElement('canvas'); tmp.width = vp.width; tmp.height = vp.height;
+            const tctx = tmp.getContext('2d');
+            await page.render({ canvasContext: tctx, viewport: vp }).promise;
+            const list = boxesByPage[i] || [];
+            tctx.fillStyle = '#000000';
+            list.forEach(b => {
+              const sx = vp.width / b.cw, sy = vp.height / b.ch;
+              tctx.fillRect(b.x * sx, b.y * sy, b.w * sx, b.h * sy);
+            });
+            const jpg = await outDoc.embedJpg(dataUrlToUint8Array(tmp.toDataURL('image/jpeg', 0.92)));
+            const np = outDoc.addPage([vp.width, vp.height]);
+            np.drawImage(jpg, { x: 0, y: 0, width: vp.width, height: vp.height });
+          }
+          downloadBlob(new Blob([await outDoc.save()], { type: 'application/pdf' }), 'redacted_document.pdf');
+          notify('บันทึกไฟล์ PDF ที่ปิดบังข้อมูลลับถาวรแล้ว!');
+        }, 'ไม่สามารถบันทึกไฟล์ PDF ได้');
+      },
+
+      'pdf-nup': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="pnupFile" accept="application/pdf"><div class="dropzone-title">เลือกไฟล์ PDF เพื่อรวมหลายหน้าลงในกระดาษ A4 แผ่นเดียว</div></label>
+          <div class="controls-row">
+            <div class="field" style="max-width:240px;"><label>จำนวนหน้าต่อ 1 แผ่น</label><select id="pnupMode" class="select"><option value="2">2 หน้าต่อแผ่น (2-in-1 แนวนอน)</option><option value="4">4 หน้าต่อแผ่น (4-in-1 ตาราง 2×2)</option></select></div>
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700;"><input type="checkbox" id="pnupBorder" checked> ตีเส้นกรอบแบ่งแต่ละหน้า</label>
+            <button type="button" class="btn btn-primary" id="pnupRun">📑 จัดหน้าและดาวน์โหลด PDF</button>
+          </div>
+        `;
+        root.querySelector('#pnupRun').onclick = () => runSafe(async () => {
+          const f = root.querySelector('#pnupFile').files?.[0];
+          if (!f) return notify('กรุณาเลือกไฟล์ PDF ก่อน', 'error');
+          const perSheet = parseInt(root.querySelector('#pnupMode').value, 10);
+          const drawBorder = root.querySelector('#pnupBorder').checked;
+
+          const srcDoc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+          const outDoc = await PDFLib.PDFDocument.create();
+          const total = srcDoc.getPageCount();
+          const embedded = await outDoc.embedPages(srcDoc.getPages());
+
+          const is2 = perSheet === 2;
+          const sheetW = is2 ? 841.89 : 595.28;
+          const sheetH = is2 ? 595.28 : 841.89;
+          const cols = 2, rows = is2 ? 1 : 2;
+          const margin = 20, gap = 14;
+          const cellW = (sheetW - margin * 2 - gap * (cols - 1)) / cols;
+          const cellH = (sheetH - margin * 2 - gap * (rows - 1)) / rows;
+
+          for (let i = 0; i < total; i += perSheet) {
+            const sheet = outDoc.addPage([sheetW, sheetH]);
+            for (let slot = 0; slot < perSheet && (i + slot) < total; slot++) {
+              const ep = embedded[i + slot];
+              const col = slot % cols;
+              const row = Math.floor(slot / cols);
+              const x = margin + col * (cellW + gap);
+              const y = sheetH - margin - (row + 1) * cellH - row * gap;
+
+              const scale = Math.min(cellW / ep.width, cellH / ep.height);
+              const dw = ep.width * scale, dh = ep.height * scale;
+              sheet.drawPage(ep, { x: x + (cellW - dw) / 2, y: y + (cellH - dh) / 2, width: dw, height: dh });
+
+              if (drawBorder) {
+                sheet.drawRectangle({ x, y, width: cellW, height: cellH, borderColor: PDFLib.rgb(0.8, 0.84, 0.9), borderWidth: 0.8 });
+              }
+            }
+          }
+          downloadBlob(new Blob([await outDoc.save()], { type: 'application/pdf' }), `${perSheet}in1_${f.name}`);
+          notify(`จัดวาง ${perSheet} หน้าต่อแผ่นเรียบร้อย!`);
+        }, 'เกิดข้อผิดพลาดในการจัดหน้า PDF');
+      },
+
+      'pdf-metadata': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="pmdFile" accept="application/pdf"><div class="dropzone-title">เลือกไฟล์ PDF เพื่อดู แก้ไข หรือล้างข้อมูลแฝง (Metadata)</div></label>
+          <div class="controls-row">
+            <div class="field"><label>ชื่อเรื่อง (Title)</label><input type="text" id="pmdTitle" class="input" disabled></div>
+            <div class="field"><label>ผู้แต่ง / เจ้าของไฟล์ (Author)</label><input type="text" id="pmdAuthor" class="input" disabled></div>
+          </div>
+          <div class="controls-row">
+            <div class="field"><label>หัวข้อ (Subject)</label><input type="text" id="pmdSubject" class="input" disabled></div>
+            <div class="field"><label>คำค้นหา (Keywords)</label><input type="text" id="pmdKeywords" class="input" disabled></div>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="pmdSave" disabled>💾 บันทึก Metadata ใหม่และดาวน์โหลด</button>
+            <button type="button" class="btn btn-danger" id="pmdWipe" disabled>🧹 ล้างข้อมูลแฝงทั้งหมด (Anonymize)</button>
+          </div>
+        `;
+        let loadedBytes = null, origName = 'document.pdf';
+        const inputs = ['#pmdTitle', '#pmdAuthor', '#pmdSubject', '#pmdKeywords'].map(s => root.querySelector(s));
+
+        root.querySelector('#pmdFile').onchange = (e) => runSafe(async () => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          origName = f.name;
+          loadedBytes = new Uint8Array(await f.arrayBuffer());
+          const doc = await PDFLib.PDFDocument.load(loadedBytes);
+          root.querySelector('#pmdTitle').value = doc.getTitle() || '';
+          root.querySelector('#pmdAuthor').value = doc.getAuthor() || '';
+          root.querySelector('#pmdSubject').value = doc.getSubject() || '';
+          root.querySelector('#pmdKeywords').value = doc.getKeywords() || '';
+          inputs.forEach(i => i.disabled = false);
+          root.querySelector('#pmdSave').disabled = false;
+          root.querySelector('#pmdWipe').disabled = false;
+          notify('อ่านข้อมูล Metadata จากไฟล์ PDF แล้ว');
+        }, 'ไม่สามารถอ่านข้อมูล PDF ได้');
+
+        const exportWithMeta = (wipe) => runSafe(async () => {
+          if (!loadedBytes) return;
+          const doc = await PDFLib.PDFDocument.load(loadedBytes);
+          doc.setTitle(wipe ? '' : root.querySelector('#pmdTitle').value);
+          doc.setAuthor(wipe ? '' : root.querySelector('#pmdAuthor').value);
+          doc.setSubject(wipe ? '' : root.querySelector('#pmdSubject').value);
+          doc.setKeywords(wipe ? [] : root.querySelector('#pmdKeywords').value.split(',').map(s => s.trim()).filter(Boolean));
+          if (wipe) {
+            doc.setProducer('');
+            doc.setCreator('');
+          }
+          downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), (wipe ? 'clean_' : 'meta_') + origName);
+          notify(wipe ? 'ล้างข้อมูลแฝงทั้งหมดเรียบร้อย!' : 'บันทึก Metadata ใหม่เรียบร้อย!');
+        }, 'ไม่สามารถบันทึก Metadata ได้');
+
+        root.querySelector('#pmdSave').onclick = () => exportWithMeta(false);
+        root.querySelector('#pmdWipe').onclick = () => exportWithMeta(true);
+      },
+
+      'pdf-insert-page': (root) => {
+        root.innerHTML = `
+          <label class="dropzone"><input type="file" id="pipFile" accept="application/pdf"><div class="dropzone-title">เลือกไฟล์ PDF ต้นฉบับที่ต้องการแทรกหน้าปก หรือแทรกหน้าว่าง</div></label>
+          <div class="controls-row">
+            <div class="field" style="max-width:210px;"><label>ประเภทหน้าที่แทรก</label><select id="pipType" class="select"><option value="cover">หน้าปกภาษาไทย (Cover Page)</option><option value="blank">หน้ากระดาษว่างเปล่า (Blank Page)</option></select></div>
+            <div class="field" style="max-width:200px;"><label>ตำแหน่งที่แทรก</label><select id="pipWhere" class="select"><option value="start">หน้าแรกสุด (ก่อนหน้า 1)</option><option value="end">หน้าสุดท้ายของเอกสาร</option><option value="after">แทรกหลังหน้าที่ระบุ</option></select></div>
+            <div class="field" style="max-width:130px;"><label>หลังหน้าที่</label><input type="number" id="pipPageNum" class="input" value="1" min="1"></div>
+          </div>
+          <div id="pipCoverFields" class="controls-row">
+            <div class="field"><label>หัวข้อใหญ่บนหน้าปก</label><input type="text" id="pipTitle" class="input" value="รายงานสรุปผลการดำเนินงานประจำปี"></div>
+            <div class="field"><label>คำบรรยายรอง / ผู้จัดทำ</label><input type="text" id="pipSub" class="input" value="จัดทำโดย ฝ่ายบริหารจัดการ"></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="pipRun">➕ แทรกหน้าและดาวน์โหลด PDF</button>
+        `;
+        root.querySelector('#pipType').onchange = (e) => {
+          root.querySelector('#pipCoverFields').style.display = e.target.value === 'cover' ? 'flex' : 'none';
+        };
+        root.querySelector('#pipRun').onclick = () => runSafe(async () => {
+          const f = root.querySelector('#pipFile').files?.[0];
+          if (!f) return notify('กรุณาเลือกไฟล์ PDF ก่อน', 'error');
+          const doc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+          const total = doc.getPageCount();
+          const where = root.querySelector('#pipWhere').value;
+          const afterNum = Math.min(total, Math.max(1, parseInt(root.querySelector('#pipPageNum').value, 10) || 1));
+          const insertIdx = where === 'start' ? 0 : (where === 'end' ? total : afterNum);
+
+          const firstSize = doc.getPages()[0]?.getSize() || { width: 595.28, height: 841.89 };
+          if (root.querySelector('#pipType').value === 'blank') {
+            doc.insertPage(insertIdx, [firstSize.width, firstSize.height]);
+          } else {
+            const coverBytes = await createThaiTextPdf([
+              '', '', '', '',
+              root.querySelector('#pipSub').value.trim(),
+              `วันที่จัดทำ: ${new Date().toLocaleDateString('th-TH')}`
+            ], { title: root.querySelector('#pipTitle').value.trim() || 'เอกสารประกอบการประชุม', fontSize: 28 });
+            const coverDoc = await PDFLib.PDFDocument.load(coverBytes);
+            const [coverPage] = await doc.copyPages(coverDoc, [0]);
+            doc.insertPage(insertIdx, coverPage);
+          }
+
+          downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'inserted_' + f.name);
+          notify('แทรกหน้าลงในเอกสาร PDF เรียบร้อย!');
+        }, 'ไม่สามารถแทรกหน้าลงใน PDF ได้');
+      },
+
       'pdf-to-word': (root) => {
         root.innerHTML = `
           <label class="dropzone"><input type="file" id="p2wFile" accept="application/pdf"><div class="dropzone-title">เลือกไฟล์ PDF เพื่อดึงข้อความแปลงเป็นไฟล์ Word (.DOC)</div></label>
@@ -1590,7 +3051,7 @@
             fullHtml += `<h3>หน้า ${i}</h3><p>${escapeHtml(txt)}</p><hr>`;
           }
           fullHtml += '</body></html>';
-          downloadBlob(new Blob(['﻿' + fullHtml], { type: 'application/msword' }), f.name.replace(/\.pdf$/i, '') + '.doc');
+          downloadBlob(new Blob(['\ufeff' + fullHtml], { type: 'application/msword' }), f.name.replace(/\.pdf$/i, '') + '.doc');
           notify('แปลงเป็นไฟล์ Word (.DOC) สำเร็จ!');
         }, 'เกิดข้อผิดพลาดในการประมวลผล PDF');
       },
@@ -1609,7 +3070,7 @@
         root.querySelector('#w2pRun').onclick = () => runSafe(async () => {
           const txt = root.querySelector('#w2pText').value.trim();
           if (!txt) return notify('กรุณาใส่เนื้อหาก่อนสร้าง PDF', 'error');
-        const bytes = await createThaiTextPdf(txt.split('\n'), { pageNumbers: true });
+          const bytes = await createThaiTextPdf(txt.split('\n'), { pageNumbers: true });
           downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'document_A4.pdf');
           notify('สร้างไฟล์ PDF สำเร็จ!');
         }, 'เกิดข้อผิดพลาดในการประมวลผล PDF');
@@ -1846,10 +3307,13 @@
           '<label class="dropzone" id="psDropzone">',
             '<input type="file" id="psFile" accept="application/pdf">',
             '<div class="dropzone-title">ลากไฟล์ PDF มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</div>',
-            '<div class="dropzone-sub">คลิกที่หน้าตัวอย่างด้านล่างเพื่อเลือก/ยกเลิก หรือพิมพ์เลขหน้าเอง (เช่น 1, 2, 4)</div>',
+            '<div class="dropzone-sub">คลิกที่หน้าตัวอย่างด้านล่างเพื่อเลือก/ยกเลิก หรือใช้ปุ่มเลือกด่วน</div>',
           '</label>',
           '<div class="controls-row">',
             '<div class="field"><label>ระบุหน้าที่ต้องการแยก (เช่น 1, 2, 4)</label><input type="text" id="psPages" class="input" value="1"></div>',
+            '<button type="button" class="btn btn-secondary" id="psSelAll">เลือกทุกหน้า</button>',
+            '<button type="button" class="btn btn-secondary" id="psSelOdd">เฉพาะหน้าคี่</button>',
+            '<button type="button" class="btn btn-secondary" id="psSelEven">เฉพาะหน้าคู่</button>',
             '<button type="button" class="btn btn-primary" id="psRun">✂️ แยกไฟล์ PDF</button>',
           '</div>',
           '<div id="psGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; margin-top:12px;"></div>'
@@ -1950,6 +3414,22 @@
           highlightSelectedCards();
         };
 
+        root.querySelector('#psSelAll').onclick = () => {
+          if (!totalPages) return;
+          selectedSet = new Set(Array.from({ length: totalPages }, (_, i) => i));
+          syncInputFromSet(); highlightSelectedCards();
+        };
+        root.querySelector('#psSelOdd').onclick = () => {
+          if (!totalPages) return;
+          selectedSet = new Set(Array.from({ length: totalPages }, (_, i) => i).filter(i => i % 2 === 0));
+          syncInputFromSet(); highlightSelectedCards();
+        };
+        root.querySelector('#psSelEven').onclick = () => {
+          if (!totalPages) return;
+          selectedSet = new Set(Array.from({ length: totalPages }, (_, i) => i).filter(i => i % 2 === 1));
+          syncInputFromSet(); highlightSelectedCards();
+        };
+
         root.querySelector('#psRun').onclick = () => runSafe(async () => {
           if (!srcBytes) return notify('กรุณาเลือกไฟล์ PDF ก่อน', 'error');
           const src = await PDFLib.PDFDocument.load(srcBytes);
@@ -1968,18 +3448,28 @@
 
       'pdf-pagenum': (root) => {
         root.innerHTML = `
-          <label class="dropzone"><input type="file" id="ppnFile" accept="application/pdf"><div class="dropzone-title">เลือกไฟล์ PDF ที่ต้องการใส่เลขหน้าด้านล่าง</div></label>
-          <button type="button" class="btn btn-primary" id="ppnRun">🔢 ใส่เลขหน้าและดาวน์โหลด</button>
+          <label class="dropzone"><input type="file" id="ppnFile" accept="application/pdf"><div class="dropzone-title">เลือกไฟล์ PDF ที่ต้องการใส่เลขหน้า</div></label>
+          <div class="controls-row">
+            <div class="field" style="max-width:200px;"><label>ตำแหน่งเลขหน้า</label><select id="ppnPos" class="select"><option value="bc">กึ่งกลางด้านล่าง</option><option value="br">มุมล่างขวา</option><option value="tc">กึ่งกลางด้านบน</option><option value="tr">มุมบนขวา</option></select></div>
+            <div class="field" style="max-width:200px;"><label>รูปแบบเลขหน้า</label><select id="ppnFmt" class="select"><option value="slash">1 / 10</option><option value="page">Page 1 of 10</option><option value="num">1</option></select></div>
+            <button type="button" class="btn btn-primary" id="ppnRun">🔢 ใส่เลขหน้าและดาวน์โหลด</button>
+          </div>
         `;
         root.querySelector('#ppnRun').onclick = () => runSafe(async () => {
           const f = root.querySelector('#ppnFile').files?.[0];
           if (!f) return notify('กรุณาเลือกไฟล์ PDF ก่อน', 'error');
+          const pos = root.querySelector('#ppnPos').value;
+          const fmt = root.querySelector('#ppnFmt').value;
           const doc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
           const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
           const pages = doc.getPages();
           pages.forEach((p, idx) => {
-            const { width } = p.getSize();
-            p.drawText(`${idx + 1} / ${pages.length}`, { x: width / 2 - 15, y: 24, size: 11, font });
+            const { width, height } = p.getSize();
+            const label = fmt === 'page' ? `Page ${idx + 1} of ${pages.length}` : (fmt === 'num' ? `${idx + 1}` : `${idx + 1} / ${pages.length}`);
+            const tw = font.widthOfTextAtSize(label, 11);
+            const x = pos.endsWith('r') ? width - tw - 28 : (width - tw) / 2;
+            const y = pos.startsWith('t') ? height - 28 : 24;
+            p.drawText(label, { x, y, size: 11, font });
           });
           downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'numbered_' + f.name);
           notify('ใส่เลขหน้า PDF เรียบร้อย!');
@@ -2284,7 +3774,8 @@
         root.innerHTML = `
           <label class="dropzone"><input type="file" id="pwmFile" accept="application/pdf"><div class="dropzone-title">เลือกไฟล์ PDF ที่ต้องการใส่ลายน้ำภาษาไทยทุกหน้า</div></label>
           <div class="controls-row">
-            <div class="field"><label>ข้อความลายน้ำ</label><input type="text" id="pwmTxt" class="input" value="สำเนาถูกต้อง / CONFIDENTIAL"></div>
+            <div class="field" style="flex:2;"><label>ข้อความลายน้ำ</label><input type="text" id="pwmTxt" class="input" value="สำเนาถูกต้อง / CONFIDENTIAL"></div>
+            <div class="field" style="max-width:200px;"><label>ตำแหน่งวางลายน้ำ</label><select id="pwmPos" class="select"><option value="center">กลางหน้ากระดาษ</option><option value="tl">มุมบนซ้าย</option><option value="tr">มุมบนขวา</option><option value="br">มุมล่างขวา</option></select></div>
             <button type="button" class="btn btn-primary" id="pwmRun">💧 ประทับลายน้ำและดาวน์โหลด</button>
           </div>
         `;
@@ -2292,11 +3783,12 @@
           const f = root.querySelector('#pwmFile').files?.[0];
           if (!f) return notify('กรุณาเลือกไฟล์ PDF ก่อน', 'error');
           const txt = root.querySelector('#pwmTxt').value.trim();
+          const pos = root.querySelector('#pwmPos').value;
           const wc = document.createElement('canvas'); wc.width = 600; wc.height = 300;
           const wctx = wc.getContext('2d');
-          wctx.translate(300, 150); wctx.rotate(-0.45);
+          wctx.translate(300, 150); wctx.rotate(pos === 'center' ? -0.45 : 0);
           wctx.font = 'bold 34px "Noto Sans Thai", sans-serif';
-          wctx.fillStyle = 'rgba(220, 38, 38, 0.22)';
+          wctx.fillStyle = 'rgba(220, 38, 38, 0.25)';
           wctx.textAlign = 'center';
           wctx.fillText(txt, 0, 0);
 
@@ -2304,7 +3796,15 @@
           const wmImg = await doc.embedPng(wc.toDataURL('image/png'));
           doc.getPages().forEach(p => {
             const { width, height } = p.getSize();
-            p.drawImage(wmImg, { x: (width - 420) / 2, y: (height - 210) / 2, width: 420, height: 210 });
+            const w = pos === 'center' ? 420 : 260;
+            const h = pos === 'center' ? 210 : 130;
+            const coords = {
+              center: { x: (width - w) / 2, y: (height - h) / 2 },
+              tl: { x: 20, y: height - h - 20 },
+              tr: { x: width - w - 20, y: height - h - 20 },
+              br: { x: width - w - 20, y: 20 }
+            }[pos] || { x: (width - w) / 2, y: (height - h) / 2 };
+            p.drawImage(wmImg, { x: coords.x, y: coords.y, width: w, height: h });
           });
           downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'watermarked_' + f.name);
           notify('ใส่ลายน้ำภาษาไทยลงใน PDF เรียบร้อย!');
@@ -2314,19 +3814,23 @@
       'pdf-compress': (root) => {
         root.innerHTML = `
           <label class="dropzone"><input type="file" id="pcFile" accept="application/pdf"><div class="dropzone-title">เลือกไฟล์ PDF ที่ต้องการบีบอัดขนาดไฟล์</div></label>
-          <button type="button" class="btn btn-primary" id="pcRun">🗜️ บีบอัด PDF ทันที</button>
+          <div class="controls-row">
+            <div class="field" style="max-width:250px;"><label>ระดับการบีบอัด</label><select id="pcLevel" class="select"><option value="0.75|1.2">บีบอัดปานกลาง (ภาพคมชัดอ่านง่าย)</option><option value="0.55|1.0" selected>บีบอัดมาตรฐาน (แนะนำ)</option><option value="0.35|0.85">บีบอัดสูงสุด (ไฟล์เล็กมาก)</option></select></div>
+            <button type="button" class="btn btn-primary" id="pcRun">🗜️ บีบอัด PDF ทันที</button>
+          </div>
         `;
         root.querySelector('#pcRun').onclick = () => runSafe(async () => {
           const f = root.querySelector('#pcFile').files?.[0];
           if (!f) return notify('กรุณาเลือกไฟล์ PDF ก่อน', 'error');
+          const [qVal, scaleVal] = root.querySelector('#pcLevel').value.split('|').map(Number);
           const src = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
           const out = await PDFLib.PDFDocument.create();
           for (let i = 1; i <= src.numPages; i++) {
             const page = await src.getPage(i);
-            const vp = page.getViewport({ scale: 1.0 });
+            const vp = page.getViewport({ scale: scaleVal });
             const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
             await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-            const jpg = await out.embedJpg(c.toDataURL('image/jpeg', 0.6));
+            const jpg = await out.embedJpg(c.toDataURL('image/jpeg', qVal));
             const np = out.addPage([vp.width, vp.height]);
             np.drawImage(jpg, { x: 0, y: 0, width: vp.width, height: vp.height });
           }
@@ -2348,24 +3852,41 @@
           const f = root.querySelector('#plkFile').files?.[0];
           const pass = root.querySelector('#plkPass').value;
           if (!f || !pass) return notify('กรุณาเลือกไฟล์ PDF และตั้งรหัสผ่าน', 'error');
+
           const b64 = bytesToBase64(new Uint8Array(await f.arrayBuffer()));
-          const passJson = JSON.stringify(pass).replace(/</g, '\u003c');
+          const passJson = JSON.stringify(pass).replace(/</g, '\\u003c');
+
           const lockedHtml = [
             '<!doctype html><html><head><meta charset="utf-8"><title>Protected PDF</title></head>',
-            '<body style="font-family:sans-serif;text-align:center;padding:50px;">',
+            '<body style="font-family:sans-serif;text-align:center;padding:50px;background:#f8fafc;">',
+            '<div style="max-width:420px;margin:0 auto;background:#fff;padding:28px;border-radius:16px;border:1px solid #e2e8f0;">',
             '<h2>🔒 เอกสารนี้ถูกป้องกันด้วยรหัสผ่าน</h2>',
-            '<input id="p" type="password" placeholder="กรอกรหัสผ่าน" style="padding:10px;border-radius:8px;border:1px solid #cbd5e1;"> ',
-            '<button id="btn" style="padding:10px 18px;border-radius:8px;background:#0d9488;color:#fff;border:0;cursor:pointer;">เปิดเอกสาร</button>',
-            '<p id="m" style="color:#ef4444;font-weight:bold;"></p>',
+            '<input id="p" type="password" placeholder="กรอกรหัสผ่าน" style="width:100%;padding:10px 12px;margin-bottom:12px;border-radius:8px;border:1px solid #cbd5e1;box-sizing:border-box;">',
+            '<button id="btn" style="width:100%;padding:10px 18px;border-radius:8px;background:#0d9488;color:#fff;font-weight:bold;border:0;cursor:pointer;">เปิดเอกสาร</button>',
+            '<p id="m" style="color:#ef4444;font-weight:bold;margin-top:12px;"></p>',
+            '</div>',
             '<script>',
-            'const EXPECTED=' + passJson + ';',
-            'document.getElementById("btn").onclick=function(){',
-            '  if(document.getElementById("p").value===EXPECTED){',
-            '    document.body.innerHTML=\'<iframe src="data:application/pdf;base64,' + b64 + '" style="position:fixed;inset:0;width:100%;height:100%;border:0"></iframe>\';',
-            '  }else{document.getElementById("m").textContent="รหัสผ่านไม่ถูกต้อง";}',
-            '};',
-            '<\/script></body></html>'
+            '(function(){',
+            '  const EXPECTED=' + passJson + ';',
+            '  const B64="' + b64 + '";',
+            '  document.getElementById("btn").onclick=function(){',
+            '    const inp=document.getElementById("p").value;',
+            '    const msg=document.getElementById("m");',
+            '    if(inp===EXPECTED){',
+            '      const bin=atob(B64);',
+            '      const bytes=new Uint8Array(bin.length);',
+            '      for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);',
+            '      const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));',
+            '      document.body.style.padding="0";',
+            '      document.body.innerHTML="<iframe src=\\""+url+"\\" style=\\"position:fixed;inset:0;width:100%;height:100%;border:0\\"></iframe>";',
+            '    }else{',
+            '      msg.textContent="รหัสผ่านไม่ถูกต้อง";',
+            '    }',
+            '  };',
+            '})();',
+            '<\\/script></body></html>'
           ].join('');
+
           downloadBlob(new Blob([lockedHtml], { type: 'text/html;charset=utf-8' }), f.name.replace(/\.pdf$/i, '') + '_protected.html');
           notify('สร้างไฟล์เอกสารป้องกันด้วยรหัสผ่านสำเร็จ!');
         }, 'ไม่สามารถสร้างไฟล์ป้องกันได้');
@@ -3067,7 +4588,7 @@
         `;
         root.querySelector('#b64Enc').onclick = () => {
           const bytes = new TextEncoder().encode(root.querySelector('#b64In').value);
-          root.querySelector('#b64Out').value = btoa(String.fromCharCode(...bytes));
+          root.querySelector('#b64Out').value = bytesToBase64(bytes);
         };
         root.querySelector('#b64Dec').onclick = () => {
           try {
@@ -3280,23 +4801,86 @@
       },
 
       'novel-writer': (root) => {
+        const draftTitle = safeStorageGet('my_tools_novel_title', 'ตอนที่ 1: จุดเริ่มต้นใหม่');
+        const draftBody = safeStorageGet('my_tools_novel_body', '');
         root.innerHTML = `
           <div class="controls-row">
-            <input type="text" id="nwTitle" class="input" value="ตอนที่ 1: จุดเริ่มต้นใหม่">
+            <input type="text" id="nwTitle" class="input" value="${escapeHtml(draftTitle)}">
             <button type="button" class="btn btn-secondary" id="nwIndent">⇥ จัดย่อหน้าอัตโนมัติ</button>
+            <button type="button" class="btn btn-danger" id="nwReset">🗑️ ล้างฉบับร่าง</button>
             <button type="button" class="btn btn-primary" id="nwDl">📥 บันทึกต้นฉบับ (.TXT)</button>
           </div>
-          <textarea id="nwBody" class="textarea" style="min-height:240px; line-height:1.8;" placeholder="เริ่มเขียนนิยายของคุณที่นี่..."></textarea>
+          <div id="nwAutoStatus" style="font-size:12px; color:var(--success); font-weight:700; margin-bottom:6px;">💾 ระบบบันทึกฉบับร่างอัตโนมัติ (Auto-Save) พร้อมทำงาน</div>
+          <textarea id="nwBody" class="textarea" style="min-height:240px; line-height:1.8;" placeholder="เริ่มเขียนนิยายของคุณที่นี่ (ระบบบันทึกอัตโนมัติทุกครั้งที่พิมพ์)...">${escapeHtml(draftBody)}</textarea>
         `;
+        const titleEl = root.querySelector('#nwTitle');
+        const bodyEl = root.querySelector('#nwBody');
+        const stEl = root.querySelector('#nwAutoStatus');
+        const autoSave = () => {
+          safeStorageSet('my_tools_novel_title', titleEl.value);
+          safeStorageSet('my_tools_novel_body', bodyEl.value);
+          stEl.textContent = `💾 บันทึกอัตโนมัติล่าสุดเมื่อ ${new Date().toLocaleTimeString('th-TH')} (${bodyEl.value.length.toLocaleString()} ตัวอักษร)`;
+        };
+        titleEl.oninput = autoSave;
+        bodyEl.oninput = autoSave;
         root.querySelector('#nwIndent').onclick = () => {
-          const lines = root.querySelector('#nwBody').value.split('\n').map(l => l.trim() ? '        ' + l.trim() : '');
-          root.querySelector('#nwBody').value = lines.join('\n');
+          const lines = bodyEl.value.split('\n').map(l => l.trim() ? '        ' + l.trim() : '');
+          bodyEl.value = lines.join('\n');
+          autoSave();
           notify('จัดย่อหน้าเรียบร้อย!');
         };
+        root.querySelector('#nwReset').onclick = () => {
+          safeStorageRemove('my_tools_novel_title');
+          safeStorageRemove('my_tools_novel_body');
+          titleEl.value = 'ตอนที่ 1: จุดเริ่มต้นใหม่';
+          bodyEl.value = '';
+          stEl.textContent = '💾 ล้างฉบับร่างเรียบร้อย';
+          notify('ล้างฉบับร่างที่บันทึกไว้แล้ว');
+        };
         root.querySelector('#nwDl').onclick = () => {
-          const content = `${root.querySelector('#nwTitle').value}\n\n${root.querySelector('#nwBody').value}`;
+          const content = `${titleEl.value}\n\n${bodyEl.value}`;
           downloadBlob(new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' }), 'chapter.txt');
         };
+      },
+
+      'ebook-maker': (root) => {
+        root.innerHTML = `
+          <div class="controls-row">
+            <div class="field"><label>ชื่อหนังสือ E-Book</label><input type="text" id="ebTitle" class="input" value="คู่มือการบริหารงานนิติบุคคลยุคดิจิทัล"></div>
+            <div class="field"><label>นามปากกาผู้เขียน</label><input type="text" id="ebAuthor" class="input" value="APW.Gasie"></div>
+          </div>
+          <textarea id="ebContent" class="textarea" style="min-height:180px;" placeholder="วางเนื้อหา E-Book ภาษาไทยที่นี่..."></textarea>
+          <div class="controls-row" style="margin-top:12px;">
+            <button type="button" class="btn btn-primary" id="ebPdf">📕 สร้างไฟล์ E-Book PDF (รองรับภาษาไทย 100%)</button>
+            <button type="button" class="btn btn-secondary" id="ebEpub">📘 ส่งออกไฟล์ .EPUB มาตรฐาน E-Reader</button>
+          </div>
+        `;
+        root.querySelector('#ebPdf').onclick = () => runSafe(async () => {
+          const title = `${root.querySelector('#ebTitle').value} — โดย ${root.querySelector('#ebAuthor').value}`;
+          const lines = root.querySelector('#ebContent').value.split('\n');
+          const bytes = await createThaiTextPdf(lines, { title, pageNumbers: true });
+          downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'ebook.pdf');
+          notify('สร้างไฟล์ E-Book PDF ภาษาไทยเรียบร้อย!');
+        }, 'เกิดข้อผิดพลาดในการประมวลผล PDF');
+
+        root.querySelector('#ebEpub').onclick = () => runSafe(async () => {
+          const bookTitle = root.querySelector('#ebTitle').value.trim() || 'E-Book';
+          const author = root.querySelector('#ebAuthor').value.trim() || 'APW.Gasie';
+          const rawBody = root.querySelector('#ebContent').value.trim();
+          if (!rawBody) return notify('กรุณาใส่เนื้อหา E-Book ก่อนส่งออก EPUB', 'error');
+
+          const zip = new JSZip();
+          zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
+          zip.file('META-INF/container.xml', `<?xml version="1.0" encoding="UTF-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`);
+          const paras = rawBody.split(/\n+/).map(p => `<p>${escapeHtml(p)}</p>`).join('\n');
+          zip.file('OEBPS/chapter1.xhtml', `<?xml version="1.0" encoding="utf-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xml:lang="th"><head><title>${escapeHtml(bookTitle)}</title><style>body{font-family:sans-serif;line-height:1.8;padding:1.5em;}h1{color:#0f766e;}p{text-indent:1.5em;}</style></head><body><h1>${escapeHtml(bookTitle)}</h1><p><em>โดย ${escapeHtml(author)}</em></p><hr/>${paras}</body></html>`);
+          zip.file('OEBPS/toc.ncx', `<?xml version="1.0" encoding="UTF-8"?><ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="urn:uuid:12345"/></head><docTitle><text>${escapeHtml(bookTitle)}</text></docTitle><navMap><navPoint id="nav1" playOrder="1"><navLabel><text>${escapeHtml(bookTitle)}</text></navLabel><content src="chapter1.xhtml"/></navPoint></navMap></ncx>`);
+          zip.file('OEBPS/content.opf', `<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" unique-identifier="BookId" version="2.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${escapeHtml(bookTitle)}</dc:title><dc:creator>${escapeHtml(author)}</dc:creator><dc:language>th</dc:language><dc:identifier id="BookId">urn:uuid:12345</dc:identifier></metadata><manifest><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/><item id="ch1" href="chapter1.xhtml" media-type="application/xhtml+xml"/></manifest><spine toc="ncx"><itemref idref="ch1"/></spine></package>`);
+
+          const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/epub+zip' });
+          downloadBlob(blob, 'ebook.epub');
+          notify('สร้างไฟล์มาตรฐาน .EPUB สำเร็จ!');
+        }, 'ไม่สามารถสร้างไฟล์ EPUB ได้');
       },
 
       'ebook-maker': (root) => {
@@ -3495,14 +5079,63 @@
       },
 
       'invoice-maker': (root) => {
+        let logoDataUrl = '';
         root.innerHTML = `
           <div class="controls-row">
             <div class="field"><label>ชื่อลูกค้า / นิติบุคคล</label><input type="text" id="imCust" class="input" value="นิติบุคคลอาคารชุด แอสปาย เอราวัณ"></div>
             <div class="field"><label>รายการสินค้า / บริการ</label><input type="text" id="imDesc" class="input" value="ค่าบริการบริหารจัดการและซ่อมบำรุงระบบ"></div>
-            <div class="field" style="max-width:160px;"><label>จำนวนเงิน (บาท)</label><input type="number" id="imAmt" class="input" value="15000"></div>
+            <div class="field" style="max-width:150px;"><label>จำนวนเงิน (บาท)</label><input type="number" id="imAmt" class="input" value="15000"></div>
+            <div class="field" style="max-width:210px;"><label>โลโก้บริษัท (ไม่บังคับ)</label><input type="file" id="imLogo" class="input" accept="image/*" style="padding:7px;"></div>
           </div>
-          <button type="button" class="btn btn-primary" id="imPdf">🖨️ สร้างใบเสร็จรับเงิน PDF ภาษาไทย</button>
+          <div class="controls-row">
+            <button type="button" class="btn btn-primary" id="imPdf">🖨️ สร้างใบเสร็จรับเงิน PDF ภาษาไทย</button>
+            <button type="button" class="btn btn-secondary" id="imSaveHist">💾 บันทึกลงประวัติใบเสร็จ</button>
+          </div>
+          <div id="imHistWrap" style="margin-top:14px;"></div>
         `;
+        root.querySelector('#imLogo').onchange = async (e) => {
+          const f = e.target.files?.[0];
+          if (!f) { logoDataUrl = ''; return; }
+          logoDataUrl = (await loadImageFile(f)).dataUrl;
+          notify('อัปโหลดโลโก้บริษัทแล้ว!');
+        };
+
+        const renderInvHist = () => {
+          let list = [];
+          try { list = JSON.parse(safeStorageGet('my_tools_inv_hist', '[]')); } catch (_) {}
+          const wrap = root.querySelector('#imHistWrap');
+          if (!list.length) { wrap.innerHTML = ''; return; }
+          wrap.innerHTML = `<div style="font-size:13px; font-weight:800; color:var(--brand-dark); margin-bottom:6px;">📜 ประวัติใบเสร็จที่บันทึกไว้ (${list.length} รายการ)</div>` +
+            list.map((it, idx) => `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); margin-bottom:6px; font-size:13px;"><span><b>${escapeHtml(it.cust)}</b> — ${escapeHtml(it.desc)} (${Number(it.amt).toLocaleString()} บ.)</span><span style="display:flex; gap:6px;"><button type="button" class="btn btn-secondary" data-load-inv="${idx}" style="padding:3px 9px; font-size:12px;">โหลด</button><button type="button" class="btn btn-danger" data-del-inv="${idx}" style="padding:3px 9px; font-size:12px;">ลบ</button></span></div>`).join('');
+          wrap.querySelectorAll('[data-load-inv]').forEach(b => b.onclick = () => {
+            const item = list[Number(b.dataset.loadInv)];
+            if (!item) return;
+            root.querySelector('#imCust').value = item.cust;
+            root.querySelector('#imDesc').value = item.desc;
+            root.querySelector('#imAmt').value = item.amt;
+            notify('โหลดข้อมูลใบเสร็จแล้ว');
+          });
+          wrap.querySelectorAll('[data-del-inv]').forEach(b => b.onclick = () => {
+            list.splice(Number(b.dataset.delInv), 1);
+            safeStorageSet('my_tools_inv_hist', JSON.stringify(list));
+            renderInvHist();
+          });
+        };
+
+        root.querySelector('#imSaveHist').onclick = () => {
+          let list = [];
+          try { list = JSON.parse(safeStorageGet('my_tools_inv_hist', '[]')); } catch (_) {}
+          list.unshift({
+            cust: root.querySelector('#imCust').value.trim(),
+            desc: root.querySelector('#imDesc').value.trim(),
+            amt: parseFloat(root.querySelector('#imAmt').value) || 0,
+            date: new Date().toLocaleDateString('th-TH')
+          });
+          safeStorageSet('my_tools_inv_hist', JSON.stringify(list.slice(0, 15)));
+          renderInvHist();
+          notify('บันทึกประวัติใบเสร็จแล้ว!');
+        };
+
         root.querySelector('#imPdf').onclick = () => runSafe(async () => {
           const cust = root.querySelector('#imCust').value;
           const desc = root.querySelector('#imDesc').value;
@@ -3520,9 +5153,17 @@
             `ผู้รับเงิน / ผู้มีอำนาจลงนาม: ___________________________`
           ];
           const bytes = await createThaiTextPdf(lines, { title: 'ใบเสนอราคา / ใบเสร็จรับเงิน (QUOTATION / RECEIPT)' });
-          downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'receipt.pdf');
+          const pdfDoc = await PDFLib.PDFDocument.load(bytes);
+          if (logoDataUrl) {
+            const logoImg = logoDataUrl.startsWith('data:image/png') ? await pdfDoc.embedPng(logoDataUrl) : await pdfDoc.embedJpg(logoDataUrl);
+            const firstPage = pdfDoc.getPages()[0];
+            const { width, height } = firstPage.getSize();
+            firstPage.drawImage(logoImg, { x: width - 130, y: height - 110, width: 80, height: 80 });
+          }
+          downloadBlob(new Blob([await pdfDoc.save()], { type: 'application/pdf' }), 'receipt.pdf');
           notify('ออกใบเสร็จ PDF ภาษาไทยเรียบร้อย!');
         }, 'เกิดข้อผิดพลาดในการประมวลผล PDF');
+        renderInvHist();
       },
 
       'profit-margin': (root) => {
@@ -3635,8 +5276,89 @@
       'data-dashboard': (root) => {
         root.innerHTML = `
           <label class="dropzone"><input type="file" id="ddFile" accept=".csv,.json"><div class="dropzone-title">อัปโหลดไฟล์ CSV หรือ JSON เพื่อสร้างกราฟจากข้อมูลจริง</div></label>
-          <div class="preview-box"><canvas id="ddC" width="680" height="300" style="max-width:100%;"></canvas></div>
+          <div class="controls-row">
+            <div class="field" style="max-width:200px;"><label>รูปแบบกราฟ</label><select id="ddType" class="select"><option value="bar">กราฟแท่ง (Bar Chart)</option><option value="line">กราฟเส้น (Line Chart)</option><option value="pie">กราฟวงกลม (Pie Chart)</option></select></div>
+            <button type="button" class="btn btn-secondary" id="ddDl" disabled>📥 ดาวน์โหลดกราฟ (PNG)</button>
+          </div>
+          <div class="preview-box"><canvas id="ddC" width="680" height="320" style="max-width:100%;"></canvas></div>
         `;
+        let lastItems = [];
+        const c = root.querySelector('#ddC'), ctx = c.getContext('2d');
+        const palette = ['#0d9488', '#6366f1', '#f59e0b', '#10b981', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#3b82f6', '#f97316'];
+
+        const drawChart = () => {
+          if (!lastItems.length) return;
+          const type = root.querySelector('#ddType').value;
+          ctx.clearRect(0, 0, c.width, c.height);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+
+          if (type === 'pie') {
+            const total = lastItems.reduce((s, it) => s + Math.max(0, it.val), 0) || 1;
+            let startAngle = -Math.PI / 2;
+            const cx = 210, cy = 160, radius = 115;
+            lastItems.forEach((it, idx) => {
+              const slice = (Math.max(0, it.val) / total) * Math.PI * 2;
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.arc(cx, cy, radius, startAngle, startAngle + slice);
+              ctx.closePath();
+              ctx.fillStyle = palette[idx % palette.length];
+              ctx.fill();
+              startAngle += slice;
+
+              ctx.fillRect(370, 32 + idx * 26, 14, 14);
+              ctx.fillStyle = '#0f172a';
+              ctx.font = '12px "Noto Sans Thai", sans-serif';
+              ctx.textAlign = 'left';
+              const pct = ((Math.max(0, it.val) / total) * 100).toFixed(1);
+              ctx.fillText(`${it.label.slice(0, 14)} (${pct}%)`, 392, 43 + idx * 26);
+            });
+            return;
+          }
+
+          const maxVal = Math.max(...lastItems.map(i => i.val), 1);
+          const barW = Math.min(48, Math.floor((c.width - 80) / lastItems.length) - 12);
+          const pts = lastItems.map((it, idx) => {
+            const h = (it.val / maxVal) * 200;
+            const x = 50 + idx * (barW + 14);
+            const y = 250 - h;
+            return { x, y, h, it, idx };
+          });
+
+          if (type === 'bar') {
+            pts.forEach(({ x, y, h, it, idx }) => {
+              ctx.fillStyle = palette[idx % palette.length];
+              ctx.fillRect(x, y, barW, h);
+            });
+          } else {
+            ctx.strokeStyle = '#0d9488';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            pts.forEach(({ x, y }, i) => {
+              const px = x + barW / 2;
+              if (i === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+            });
+            ctx.stroke();
+            pts.forEach(({ x, y }) => {
+              ctx.fillStyle = '#6366f1';
+              ctx.beginPath();
+              ctx.arc(x + barW / 2, y, 5, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+
+          pts.forEach(({ x, y, it }) => {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '11px "Noto Sans Thai", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(it.val.toLocaleString(), x + barW / 2, y - 8);
+            ctx.fillText(it.label.slice(0, 8), x + barW / 2, 272);
+          });
+        };
+
+        root.querySelector('#ddType').onchange = drawChart;
+        root.querySelector('#ddDl').onclick = () => triggerDownload(c.toDataURL('image/png'), 'dashboard_chart.png');
         root.querySelector('#ddFile').onchange = async e => {
           const f = e.target.files?.[0]; if (!f) return;
           const text = await f.text();
@@ -3656,20 +5378,9 @@
           } catch (_) { return notify('ไม่สามารถอ่านข้อมูลในไฟล์ได้', 'error'); }
 
           if (!items.length) return notify('ไม่พบข้อมูลตัวเลขสำหรับวาดกราฟ', 'error');
-          const c = root.querySelector('#ddC'), ctx = c.getContext('2d');
-          ctx.clearRect(0, 0, c.width, c.height);
-          const maxVal = Math.max(...items.map(i => i.val), 1);
-          const barW = Math.min(48, Math.floor((c.width - 80) / items.length) - 12);
-          items.forEach((it, idx) => {
-            const h = (it.val / maxVal) * 200;
-            const x = 50 + idx * (barW + 14);
-            const y = 240 - h;
-            ctx.fillStyle = '#0d9488';
-            ctx.fillRect(x, y, barW, h);
-            ctx.fillStyle = '#0f172a'; ctx.font = '11px "Noto Sans Thai", sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText(it.val.toLocaleString(), x + barW / 2, y - 6);
-            ctx.fillText(it.label.slice(0, 8), x + barW / 2, 260);
-          });
+          lastItems = items;
+          root.querySelector('#ddDl').disabled = false;
+          drawChart();
           notify(`วาดกราฟจากข้อมูลจริงจำนวน ${items.length} รายการสำเร็จ!`);
         };
       },
@@ -3928,6 +5639,7 @@
         ].join('');
 
         let lastMediaName = '';
+        let mediaObjUrl = null;
 
         const cleanSubtitleText = (raw) => {
           return String(raw || '')
@@ -4046,6 +5758,10 @@
           notify(msg);
         };
 
+        registerCleanup(() => {
+          if (mediaObjUrl) { URL.revokeObjectURL(mediaObjUrl); mediaObjUrl = null; }
+        });
+
         root.querySelector('#msFile').onchange = async (e) => {
           const f = e.target.files && e.target.files[0];
           if (!f) return;
@@ -4063,10 +5779,11 @@
 
           if (isVideo || isAudio) {
             lastMediaName = f.name;
-            const url = URL.createObjectURL(f);
+            if (mediaObjUrl) URL.revokeObjectURL(mediaObjUrl);
+            mediaObjUrl = URL.createObjectURL(f);
             previewEl.innerHTML = isVideo
-              ? '<video controls src="' + url + '" style="width:100%;max-height:220px;border-radius:8px"></video><div class="ms-file-tag">ไฟล์คลิป: ' + escapeHtml(f.name) + '</div>'
-              : '<audio controls src="' + url + '" style="width:100%"></audio><div class="ms-file-tag">ไฟล์เสียง: ' + escapeHtml(f.name) + '</div>';
+              ? '<video controls src="' + mediaObjUrl + '" style="width:100%;max-height:220px;border-radius:8px"></video><div class="ms-file-tag">ไฟล์คลิป: ' + escapeHtml(f.name) + '</div>'
+              : '<audio controls src="' + mediaObjUrl + '" style="width:100%"></audio><div class="ms-file-tag">ไฟล์เสียง: ' + escapeHtml(f.name) + '</div>';
             notify('แนบไฟล์ ' + f.name + ' แล้ว สามารถเปิดฟัง/ดูและวางคำถอดเสียงเพื่อสรุปด่วนได้');
             return;
           }
@@ -4100,6 +5817,7 @@
         };
 
         root.querySelector('#msClear').onclick = () => {
+          if (mediaObjUrl) { URL.revokeObjectURL(mediaObjUrl); mediaObjUrl = null; }
           root.querySelector('#msTopic').value = '';
           root.querySelector('#msDate').value = '';
           root.querySelector('#msAttendees').value = '';
@@ -4220,8 +5938,56 @@
     const wsDesc = document.getElementById('wsDesc');
     const wsBody = document.getElementById('wsBody');
     const tabsList = document.getElementById('tabsList');
+    const quickAccessWrap = document.getElementById('quickAccessWrap');
 
     let activeTab = 'all';
+    const ALL_TOOLS_MAP = new Map();
+    CATEGORIES.forEach(c => c.tools.forEach(t => ALL_TOOLS_MAP.set(t.id, t)));
+
+    function getFavIds() {
+      try { return JSON.parse(safeStorageGet('my_tools_favs', '[]')); } catch (_) { return []; }
+    }
+    function toggleFavId(id) {
+      const favs = new Set(getFavIds());
+      if (favs.has(id)) { favs.delete(id); notify('นำออกจากรายการโปรดแล้ว'); }
+      else { favs.add(id); notify('เพิ่มในรายการโปรด ⭐ แล้ว!'); }
+      safeStorageSet('my_tools_favs', JSON.stringify([...favs]));
+      renderQuickAccess();
+      renderDirectory(searchInput.value);
+    }
+    function getRecentIds() {
+      try { return JSON.parse(safeStorageGet('my_tools_recents', '[]')); } catch (_) { return []; }
+    }
+    function pushRecentId(id) {
+      const list = [id, ...getRecentIds().filter(x => x !== id)].slice(0, 6);
+      safeStorageSet('my_tools_recents', JSON.stringify(list));
+    }
+
+    function renderQuickAccess() {
+      const favTools = getFavIds().map(id => ALL_TOOLS_MAP.get(id)).filter(Boolean);
+      const recentTools = getRecentIds().map(id => ALL_TOOLS_MAP.get(id)).filter(Boolean);
+      if (!favTools.length && !recentTools.length) {
+        quickAccessWrap.innerHTML = '';
+        return;
+      }
+      let html = '<div class="quick-strip">';
+      if (favTools.length) {
+        html += '<span style="font-size:12.5px; font-weight:800; color:#d97706;">⭐ รายการโปรด:</span>';
+        favTools.forEach(t => { html += `<button type="button" class="quick-chip" data-open-id="${escapeHtml(t.id)}">${escapeHtml(t.name)}</button>`; });
+      }
+      if (recentTools.length) {
+        html += `<span style="font-size:12.5px; font-weight:800; color:var(--brand-dark); margin-left:${favTools.length ? '8px' : '0'};">🕒 ล่าสุด:</span>`;
+        recentTools.forEach(t => { html += `<button type="button" class="quick-chip" data-open-id="${escapeHtml(t.id)}">${escapeHtml(t.name)}</button>`; });
+      }
+      html += '</div>';
+      quickAccessWrap.innerHTML = html;
+      quickAccessWrap.querySelectorAll('[data-open-id]').forEach(btn => {
+        btn.onclick = () => {
+          const tool = ALL_TOOLS_MAP.get(btn.dataset.openId);
+          if (tool) openTool(tool);
+        };
+      });
+    }
 
     function renderTabs() {
       tabsList.innerHTML = '';
@@ -4241,6 +6007,7 @@
       categoriesContainer.innerHTML = '';
       let totalVisible = 0;
 
+      const favSet = new Set(getFavIds());
       CATEGORIES.forEach(cat => {
         if (activeTab !== 'all' && cat.title !== activeTab) return;
         const matched = cat.tools.filter(t => !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q));
@@ -4255,9 +6022,11 @@
         grid.className = 'tool-grid';
 
         matched.forEach(tool => {
-          const card = document.createElement('button');
-          card.type = 'button';
+          const isFav = favSet.has(tool.id);
+          const card = document.createElement('div');
           card.className = 'tool-card';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
           card.innerHTML = `
             <div class="tool-card-content">
               <span class="tool-icon">${ICONS[tool.icon] || ICONS.settings}</span>
@@ -4266,8 +6035,14 @@
                 <p class="tool-desc">${escapeHtml(tool.desc)}</p>
               </div>
             </div>
+            <button type="button" class="fav-star-btn ${isFav ? 'active' : ''}" title="${isFav ? 'นำออกจากรายการโปรด' : 'ปักหมุดรายการโปรด'}">${isFav ? '★' : '☆'}</button>
           `;
+          card.querySelector('.fav-star-btn').onclick = (e) => {
+            e.stopPropagation();
+            toggleFavId(tool.id);
+          };
           card.onclick = () => openTool(tool);
+          card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTool(tool); } };
           grid.appendChild(card);
         });
 
@@ -4292,6 +6067,7 @@
       runCleanup();
       workspaceView.classList.remove('active');
       homeView.classList.remove('hidden');
+      renderQuickAccess();
       renderDirectory(searchInput.value);
     }
 
@@ -4300,6 +6076,7 @@
 
     function openTool(tool) {
       runCleanup();
+      pushRecentId(tool.id);
       homeView.classList.add('hidden');
       workspaceView.classList.add('active');
       wsIcon.innerHTML = ICONS[tool.icon] || ICONS.settings;
@@ -4357,7 +6134,20 @@
     popupSearch.oninput = (e) => renderPopupMenu(e.target.value);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menuOverlay.classList.remove('open'); });
 
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const applyTheme = (isDark) => {
+      document.body.classList.toggle('dark-mode', isDark);
+      themeToggleBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    };
+    applyTheme(safeStorageGet('my_tools_dark_mode', '0') === '1');
+    themeToggleBtn.onclick = () => {
+      const next = !document.body.classList.contains('dark-mode');
+      safeStorageSet('my_tools_dark_mode', next ? '1' : '0');
+      applyTheme(next);
+    };
+
     renderTabs();
+    renderQuickAccess();
     renderDirectory();
     syncTotalToolBadges();
   </script>
